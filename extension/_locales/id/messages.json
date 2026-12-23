@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264 (YouTube dan lainnya...)"
+  },
+  "extDesc": {
+    "message": "Pilih VP9, H.264, atau AV1 untuk video web di YouTube dan situs lain. Pemutaran lebih mulus, beban prosesor dan baterai berkurang."
+  },
+  "device": {
+    "message": "Perangkat ini: $1 · $2 thread CPU"
+  },
+  "gpuUnknown": {
+    "message": "chip grafis tidak diketahui"
+  },
+  "videoTitle": {
+    "message": "Prioritas codec video"
+  },
+  "videoHint": {
+    "message": "Situs memakai codec pertama dalam daftar yang tersedia untuk video. Hapus centang untuk menghindari codec."
+  },
+  "useRecommended": {
+    "message": "Gunakan urutan yang disarankan"
+  },
+  "skipLow": {
+    "message": "Lewati codec yang hanya menyediakan video beresolusi rendah (YouTube)"
+  },
+  "otherSites": {
+    "message": "Di situs selain YouTube, H.264 tetap tersedia sebagai cadangan. Jika video tidak bisa diputar, matikan ekstensi untuk situs itu."
+  },
+  "recommended": {
+    "message": "disarankan"
+  },
+  "hardware": {
+    "message": "perangkat keras"
+  },
+  "software": {
+    "message": "perangkat lunak"
+  },
+  "notSupported": {
+    "message": "tidak didukung"
+  },
+  "useCodec": {
+    "message": "Gunakan $1"
+  },
+  "moveUp": {
+    "message": "Naikkan: $1"
+  },
+  "moveDown": {
+    "message": "Turunkan: $1"
+  },
+  "reasonUnsupported": {
+    "message": "Browser Anda tidak bisa memutar $1."
+  },
+  "reasonHwBest": {
+    "message": "Disarankan: chip grafis mendekode $1 secara hardware, sehingga video mulus serta ramah baterai dan kipas."
+  },
+  "reasonHw": {
+    "message": "Chip grafis juga mendekode $1 secara hardware."
+  },
+  "reasonSwBest": {
+    "message": "Disarankan: tidak ada yang didekode secara hardware di sini, dan $1 paling ringan untuk prosesor."
+  },
+  "reasonSw": {
+    "message": "Tidak disarankan: prosesor harus mendekode $1, lebih boros daya dan lebih panas."
+  },
+  "noteAv1": {
+    "message": "AV1 memberi gambar terbaik untuk jumlah data yang sama."
+  },
+  "noteVp9": {
+    "message": "VP9 lebih tajam daripada H.264 dan mencapai 4K serta 8K di YouTube."
+  },
+  "noteH264": {
+    "message": "H.264 bisa diputar hampir di mana saja; YouTube hanya menyediakannya sampai 1080p."
+  },
+  "siteOn": {
+    "message": "Aktif di $1"
+  },
+  "reload": {
+    "message": "Muat ulang halaman"
+  },
+  "applies": {
+    "message": "Berlaku untuk video yang dibuka atau dimuat ulang mulai sekarang. Semua tetap di browser Anda."
+  },
+  "reset": {
+    "message": "Atur ulang"
+  },
+  "coffee": {
+    "message": "Gratis, sumber terbuka, tanpa iklan. Jika menghemat baterai atau suara kipas, secangkir kopi adalah ucapan terima kasih yang manis."
+  },
+  "buyCoffee": {
+    "message": "Traktir saya kopi"
+  }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Video Codec Switcher</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Video Codec Switcher</h1>
+    <p id="device" class="muted">&hellip;</p>
+  </header>
+
+  <div id="site" class="site" hidden>
+    <label class="switch"><input type="checkbox" id="site-on"> <span id="site-label"></span></label>
+    <button type="button" id="reload" class="link" data-i18n="reload"></button>
+  </div>
+
+  <section>
+    <h2 data-i18n="videoTitle"></h2>
+    <p class="muted" data-i18n="videoHint"></p>
+    <ol id="video-list" class="codecs"></ol>
+    <button type="button" id="video-recommended" data-i18n="useRecommended"></button>
+    <label class="switch quality"><input type="checkbox" id="quality"> <span data-i18n="skipLow"></span></label>
+    <p class="muted small" data-i18n="otherSites"></p>
+  </section>
+
+  <footer>
+    <div class="coffee">
+      <span data-i18n="coffee"></span>
+      <a class="coffee-btn" href="https://github.com/sponsors/dhiegosilva" target="_blank" rel="noopener noreferrer">&#9749; <span data-i18n="buyCoffee"></span></a>
+    </div>
+    <p class="muted" data-i18n="applies"></p>
+    <button type="button" id="reset" class="link" data-i18n="reset"></button>
+  </footer>
+
+  <div id="tooltip" role="tooltip" hidden></div>
+  <script src="popup.js"></script>
+</body>
+</html>

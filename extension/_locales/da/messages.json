@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264 (YouTube og mere...)"
+  },
+  "extDesc": {
+    "message": "Vælg VP9, H.264 eller AV1 til webvideo på YouTube og andre sider. Jævnere afspilning, mindre processorbelastning og batteriforbrug."
+  },
+  "device": {
+    "message": "Denne enhed: $1 · $2 processortråde"
+  },
+  "gpuUnknown": {
+    "message": "ukendt grafikchip"
+  },
+  "videoTitle": {
+    "message": "Prioritet for videocodecs"
+  },
+  "videoHint": {
+    "message": "Sider bruger det første codec på listen, som videoen har. Fjern fluebenet for at undgå et codec."
+  },
+  "useRecommended": {
+    "message": "Brug den anbefalede rækkefølge"
+  },
+  "skipLow": {
+    "message": "Spring et codec over, der kun har videoen i lav opløsning (YouTube)"
+  },
+  "otherSites": {
+    "message": "På andre sider end YouTube er H.264 stadig reserve. Hvis en video ikke afspilles, så slå udvidelsen fra for den side."
+  },
+  "recommended": {
+    "message": "anbefalet"
+  },
+  "hardware": {
+    "message": "hardware"
+  },
+  "software": {
+    "message": "software"
+  },
+  "notSupported": {
+    "message": "ikke understøttet"
+  },
+  "useCodec": {
+    "message": "Brug $1"
+  },
+  "moveUp": {
+    "message": "Flyt op: $1"
+  },
+  "moveDown": {
+    "message": "Flyt ned: $1"
+  },
+  "reasonUnsupported": {
+    "message": "Din browser kan ikke afspille $1."
+  },
+  "reasonHwBest": {
+    "message": "Anbefalet: grafikchippen afkoder $1 i hardware, så videoen kører jævnt og skåner batteri og blæser."
+  },
+  "reasonHw": {
+    "message": "Grafikchippen afkoder også $1 i hardware."
+  },
+  "reasonSwBest": {
+    "message": "Anbefalet: intet afkodes i hardware her, og $1 er lettest for processoren."
+  },
+  "reasonSw": {
+    "message": "Frarådes: processoren skulle afkode $1, med mere strømforbrug og varme."
+  },
+  "noteAv1": {
+    "message": "AV1 giver det bedste billede for den samme datamængde."
+  },
+  "noteVp9": {
+    "message": "VP9 er skarpere end H.264 og går op til 4K og 8K på YouTube."
+  },
+  "noteH264": {
+    "message": "H.264 kan afspilles næsten overalt; YouTube tilbyder det kun op til 1080p."
+  },
+  "siteOn": {
+    "message": "Aktiv på $1"
+  },
+  "reload": {
+    "message": "Genindlæs siden"
+  },
+  "applies": {
+    "message": "Gælder videoer, du åbner eller genindlæser fra nu af. Alt bliver i din browser."
+  },
+  "reset": {
+    "message": "Nulstil"
+  },
+  "coffee": {
+    "message": "Gratis, open source og uden reklamer. Sparer den batteri eller blæserstøj, er en kop kaffe en fin måde at sige tak."
+  },
+  "buyCoffee": {
+    "message": "Giv mig en kop kaffe"
+  }
+}

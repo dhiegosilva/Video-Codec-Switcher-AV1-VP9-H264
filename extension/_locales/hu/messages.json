@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264 (YouTube és más...)"
+  },
+  "extDesc": {
+    "message": "VP9, H.264 vagy AV1 webes videókhoz, YouTube-on és más oldalakon. Simább lejátszás, kisebb processzor- és akkuterhelés."
+  },
+  "device": {
+    "message": "Ez az eszköz: $1 · $2 processzorszál"
+  },
+  "gpuUnknown": {
+    "message": "ismeretlen grafikus chip"
+  },
+  "videoTitle": {
+    "message": "Videokodekek sorrendje"
+  },
+  "videoHint": {
+    "message": "Az oldalak a lista első olyan kodekét használják, amely a videóhoz elérhető. A jelölés törlésével a kodek elkerülhető."
+  },
+  "useRecommended": {
+    "message": "Ajánlott sorrend használata"
+  },
+  "skipLow": {
+    "message": "A videót csak kis felbontásban kínáló kodek kihagyása (YouTube)"
+  },
+  "otherSites": {
+    "message": "A YouTube-on kívüli oldalakon a H.264 tartalékként elérhető marad. Ha egy videó nem indul, kapcsold ki a bővítményt azon az oldalon."
+  },
+  "recommended": {
+    "message": "ajánlott"
+  },
+  "hardware": {
+    "message": "hardveres"
+  },
+  "software": {
+    "message": "szoftveres"
+  },
+  "notSupported": {
+    "message": "nem támogatott"
+  },
+  "useCodec": {
+    "message": "$1 használata"
+  },
+  "moveUp": {
+    "message": "Feljebb: $1"
+  },
+  "moveDown": {
+    "message": "Lejjebb: $1"
+  },
+  "reasonUnsupported": {
+    "message": "A böngésződ nem tudja lejátszani: $1."
+  },
+  "reasonHwBest": {
+    "message": "Ajánlott: a grafikus chip hardveresen dekódolja ezt: $1, így sima a kép, kíméli az akkut és a ventilátort."
+  },
+  "reasonHw": {
+    "message": "A grafikus chip ezt is hardveresen dekódolja: $1."
+  },
+  "reasonSwBest": {
+    "message": "Ajánlott: itt semmi sem dekódolható hardveresen, és a processzornak ez a legkönnyebb: $1."
+  },
+  "reasonSw": {
+    "message": "Nem ajánlott: a processzornak kellene dekódolnia ($1), ami több energiát fogyaszt és jobban melegít."
+  },
+  "noteAv1": {
+    "message": "Az AV1 adja a legjobb képet azonos adatmennyiség mellett."
+  },
+  "noteVp9": {
+    "message": "A VP9 élesebb a H.264-nél, és a YouTube-on 4K-ig és 8K-ig elérhető."
+  },
+  "noteH264": {
+    "message": "A H.264 szinte mindenhol lejátszható; a YouTube csak 1080p-ig kínálja."
+  },
+  "siteOn": {
+    "message": "Aktív itt: $1"
+  },
+  "reload": {
+    "message": "Oldal újratöltése"
+  },
+  "applies": {
+    "message": "A mostantól megnyitott vagy újratöltött videókra érvényes. Minden a böngészőben marad."
+  },
+  "reset": {
+    "message": "Alapértékek"
+  },
+  "coffee": {
+    "message": "Ingyenes, nyílt forráskódú, reklámmentes. Ha kíméli az akkut vagy a ventilátorzajt, egy kávé kedves köszönet."
+  },
+  "buyCoffee": {
+    "message": "Hívj meg egy kávéra"
+  }
+}

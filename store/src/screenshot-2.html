@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1280px;height:800px;overflow:hidden;font-family:"Noto Sans","DejaVu Sans",sans-serif;color:#0f172a}
+  body{background:linear-gradient(160deg,#eef2f7,#dbe4ee)}
+  h1{margin:0;position:absolute;left:0;right:0;top:46px;text-align:center;font-size:46px;font-weight:800}
+  .sub{position:absolute;left:0;right:0;top:112px;text-align:center;font-size:23px;color:#475569}
+  .panel{position:absolute;top:200px;width:540px;height:380px;border-radius:22px;background:#111827;color:#e5e7eb;box-shadow:0 18px 50px rgba(15,23,42,.28);overflow:hidden}
+  .l{left:80px}.r{right:80px}
+  .tag{position:absolute;top:22px;left:26px;padding:6px 16px;border-radius:99px;font-weight:800;font-size:20px}
+  .off .tag{background:#7f1d1d;color:#fecaca}.on .tag{background:#14532d;color:#bbf7d0}
+  .rows{position:absolute;left:26px;right:26px;top:88px;font-family:"DejaVu Sans Mono",monospace;font-size:19px;line-height:2.1}
+  .rows div{display:flex;justify-content:space-between;border-bottom:1px solid #1f2937}
+  .rows span:first-child{color:#9ca3af}
+  .codec{font-weight:700}
+  .off .codec{color:#fca5a5}.on .codec{color:#86efac}
+  .note{position:absolute;left:26px;right:26px;bottom:24px;font-size:18px;color:#9ca3af;line-height:1.4}
+  .foot{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-size:19px;color:#64748b}
+  .arrow{position:absolute;left:0;right:0;top:350px;text-align:center;font-size:54px;color:#334155}
+</style>
+<h1>Same video, easier on your CPU</h1>
+<div class="sub">The site picks VP9 instead of AV1, and your GPU does the decoding</div>
+<div class="panel l off"><div class="tag">WITHOUT THE EXTENSION</div>
+  <div class="rows"><div><span>Video codec</span><span class="codec">av01.0.04M.08</span></div><div><span>Audio codec</span><span>opus</span></div><div><span>Resolution</span><span>854x480</span></div><div><span>Decoded by</span><span class="codec">CPU (software)</span></div></div>
+  <div class="note">On GPUs without AV1 hardware decoding the CPU does all the work.</div></div>
+<div class="arrow">&#10140;</div>
+<div class="panel r on"><div class="tag">SWITCH SET TO VP9</div>
+  <div class="rows"><div><span>Video codec</span><span class="codec">vp09.00.51.08</span></div><div><span>Audio codec</span><span>opus</span></div><div><span>Resolution</span><span>854x480</span></div><div><span>Decoded by</span><span class="codec">GPU (hardware)</span></div></div>
+  <div class="note">VP9 and H.264 are hardware-decoded by most modern GPUs.</div></div>
+<div class="foot">Illustration based on a real YouTube test: right-click a video &rarr; "Stats for nerds" shows the codec in use.</div>

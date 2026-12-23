@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264 (YouTube ve daha fazlası...)"
+  },
+  "extDesc": {
+    "message": "YouTube ve diğer sitelerdeki videolar için VP9, H.264 veya AV1 seçin. Daha akıcı oynatma, daha az işlemci ve pil kullanımı."
+  },
+  "device": {
+    "message": "Bu cihaz: $1 · $2 işlemci iş parçacığı"
+  },
+  "gpuUnknown": {
+    "message": "grafik yongası bilinmiyor"
+  },
+  "videoTitle": {
+    "message": "Video codec önceliği"
+  },
+  "videoHint": {
+    "message": "Siteler listede videoda bulunan ilk codec'i kullanır. Bir codec'ten kaçınmak için işaretini kaldırın."
+  },
+  "useRecommended": {
+    "message": "Önerilen sırayı kullan"
+  },
+  "skipLow": {
+    "message": "Videoyu yalnızca düşük çözünürlükte sunan codec'i atla (YouTube)"
+  },
+  "otherSites": {
+    "message": "YouTube dışındaki sitelerde H.264 yedek olarak kalır. Bir video oynamazsa o site için eklentiyi kapatın."
+  },
+  "recommended": {
+    "message": "önerilen"
+  },
+  "hardware": {
+    "message": "donanım"
+  },
+  "software": {
+    "message": "yazılım"
+  },
+  "notSupported": {
+    "message": "desteklenmiyor"
+  },
+  "useCodec": {
+    "message": "$1 kullan"
+  },
+  "moveUp": {
+    "message": "Yukarı taşı: $1"
+  },
+  "moveDown": {
+    "message": "Aşağı taşı: $1"
+  },
+  "reasonUnsupported": {
+    "message": "Tarayıcınız $1 oynatamıyor."
+  },
+  "reasonHwBest": {
+    "message": "Önerilen: grafik yonganız $1 çözümünü donanımda yapar; video akıcıdır, pili ve fanı yormaz."
+  },
+  "reasonHw": {
+    "message": "Grafik yonganız $1 çözümünü de donanımda yapar."
+  },
+  "reasonSwBest": {
+    "message": "Önerilen: burada hiçbiri donanımda çözülmüyor ve $1 işlemci için en hafifi."
+  },
+  "reasonSw": {
+    "message": "Önerilmez: $1 çözümünü işlemci yapmak zorunda kalır; daha çok güç harcar ve ısınır."
+  },
+  "noteAv1": {
+    "message": "AV1 aynı veri miktarında en iyi görüntüyü verir."
+  },
+  "noteVp9": {
+    "message": "VP9, H.264'ten daha nettir ve YouTube'da 4K ile 8K'ya kadar çıkar."
+  },
+  "noteH264": {
+    "message": "H.264 neredeyse her yerde oynar; YouTube onu yalnızca 1080p'ye kadar sunar."
+  },
+  "siteOn": {
+    "message": "$1 sitesinde etkin"
+  },
+  "reload": {
+    "message": "Sayfayı yenile"
+  },
+  "applies": {
+    "message": "Bundan sonra açtığınız veya yenilediğiniz videolarda geçerlidir. Her şey tarayıcınızda kalır."
+  },
+  "reset": {
+    "message": "Varsayılana dön"
+  },
+  "coffee": {
+    "message": "Ücretsiz, açık kaynak ve reklamsız. Pil veya fan gürültüsü kazandırıyorsa bir kahve güzel bir teşekkürdür."
+  },
+  "buyCoffee": {
+    "message": "Bana bir kahve ısmarla"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264（YouTubeほか）"
+  },
+  "extDesc": {
+    "message": "YouTubeなどのウェブ動画でVP9・H.264・AV1を選択。再生がなめらかになり、CPUとバッテリーの負担を軽減。"
+  },
+  "device": {
+    "message": "この端末: $1 · CPUスレッド数 $2"
+  },
+  "gpuUnknown": {
+    "message": "グラフィックチップ不明"
+  },
+  "videoTitle": {
+    "message": "動画コーデックの優先順位"
+  },
+  "videoHint": {
+    "message": "サイトは、動画にあるコーデックのうちリストの一番上のものを使います。避けたいコーデックはチェックを外してください。"
+  },
+  "useRecommended": {
+    "message": "おすすめの順番にする"
+  },
+  "skipLow": {
+    "message": "低解像度しかないコーデックは飛ばす（YouTube）"
+  },
+  "otherSites": {
+    "message": "YouTube以外のサイトでは、H.264が予備として残ります。動画が再生できない場合は、そのサイトで拡張機能をオフにしてください。"
+  },
+  "recommended": {
+    "message": "おすすめ"
+  },
+  "hardware": {
+    "message": "ハードウェア"
+  },
+  "software": {
+    "message": "ソフトウェア"
+  },
+  "notSupported": {
+    "message": "非対応"
+  },
+  "useCodec": {
+    "message": "$1を使う"
+  },
+  "moveUp": {
+    "message": "上へ: $1"
+  },
+  "moveDown": {
+    "message": "下へ: $1"
+  },
+  "reasonUnsupported": {
+    "message": "お使いのブラウザは$1を再生できません。"
+  },
+  "reasonHwBest": {
+    "message": "おすすめ: $1はグラフィックチップがハードウェアで処理するため、なめらかでバッテリーとファンにやさしいです。"
+  },
+  "reasonHw": {
+    "message": "$1もグラフィックチップがハードウェアで処理します。"
+  },
+  "reasonSwBest": {
+    "message": "おすすめ: ここではハードウェア処理ができないため、CPU負荷が最も軽い$1が適しています。"
+  },
+  "reasonSw": {
+    "message": "非推奨: $1はCPUで処理することになり、消費電力と発熱が増えます。"
+  },
+  "noteAv1": {
+    "message": "AV1は同じデータ量で最も高画質です。"
+  },
+  "noteVp9": {
+    "message": "VP9はH.264より鮮明で、YouTubeでは4Kや8Kまであります。"
+  },
+  "noteH264": {
+    "message": "H.264はほぼどこでも再生できますが、YouTubeでは1080pまでです。"
+  },
+  "siteOn": {
+    "message": "$1で有効"
+  },
+  "reload": {
+    "message": "再読み込み"
+  },
+  "applies": {
+    "message": "今後開く、または再読み込みする動画に適用されます。データはすべてブラウザ内にとどまります。"
+  },
+  "reset": {
+    "message": "初期設定に戻す"
+  },
+  "coffee": {
+    "message": "無料・オープンソース・広告なし。バッテリーやファンの音の節約に役立ったら、コーヒーでお礼していただけるとうれしいです。"
+  },
+  "buyCoffee": {
+    "message": "コーヒーをおごる"
+  }
+}

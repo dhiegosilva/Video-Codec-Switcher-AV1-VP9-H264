@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264 (YouTube and more...)"
+  },
+  "extDesc": {
+    "message": "Choose VP9, H.264 or AV1 for web video, on YouTube and other sites. Smoother playback, less processor load and battery use."
+  },
+  "device": {
+    "message": "This device: $1 · $2 CPU threads"
+  },
+  "gpuUnknown": {
+    "message": "graphics chip unknown"
+  },
+  "videoTitle": {
+    "message": "Video codec priority"
+  },
+  "videoHint": {
+    "message": "Sites use the first codec in the list that a video has. Untick a codec to avoid it."
+  },
+  "useRecommended": {
+    "message": "Use the recommended order"
+  },
+  "skipLow": {
+    "message": "Skip a codec that only offers a video in low resolution (YouTube)"
+  },
+  "otherSites": {
+    "message": "On sites other than YouTube, H.264 stays available as a fallback. If a video does not play, switch the extension off for that site."
+  },
+  "recommended": {
+    "message": "recommended"
+  },
+  "hardware": {
+    "message": "hardware"
+  },
+  "software": {
+    "message": "software"
+  },
+  "notSupported": {
+    "message": "not supported"
+  },
+  "useCodec": {
+    "message": "Use $1"
+  },
+  "moveUp": {
+    "message": "Move up: $1"
+  },
+  "moveDown": {
+    "message": "Move down: $1"
+  },
+  "reasonUnsupported": {
+    "message": "Your browser cannot play $1."
+  },
+  "reasonHwBest": {
+    "message": "Recommended: your graphics chip decodes $1 in hardware, so video is smooth and easy on battery and fan."
+  },
+  "reasonHw": {
+    "message": "Your graphics chip also decodes $1 in hardware."
+  },
+  "reasonSwBest": {
+    "message": "Recommended: nothing is decoded in hardware here, and $1 is the lightest for your processor."
+  },
+  "reasonSw": {
+    "message": "Not recommended: your processor would have to decode $1, using more power and making more heat."
+  },
+  "noteAv1": {
+    "message": "AV1 gives the best picture for the amount of data."
+  },
+  "noteVp9": {
+    "message": "VP9 is sharper than H.264 and goes up to 4K and 8K on YouTube."
+  },
+  "noteH264": {
+    "message": "H.264 plays almost everywhere; YouTube offers it only up to 1080p."
+  },
+  "siteOn": {
+    "message": "Active on $1"
+  },
+  "reload": {
+    "message": "Reload page"
+  },
+  "applies": {
+    "message": "Applies to videos you open or reload from now on. Everything stays in your browser."
+  },
+  "reset": {
+    "message": "Reset to default"
+  },
+  "coffee": {
+    "message": "Free and open source, no ads. If it saves you some battery or fan noise, a coffee is a lovely way to say thanks."
+  },
+  "buyCoffee": {
+    "message": "Buy me a coffee"
+  }
+}

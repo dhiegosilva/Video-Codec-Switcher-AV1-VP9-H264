@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264（YouTube 等）"
+  },
+  "extDesc": {
+    "message": "為 YouTube 及其他網站的影片選擇 VP9、H.264 或 AV1。播放更順暢，處理器負載和耗電更低。"
+  },
+  "device": {
+    "message": "本裝置：$1 · $2 個處理器執行緒"
+  },
+  "gpuUnknown": {
+    "message": "未知的繪圖晶片"
+  },
+  "videoTitle": {
+    "message": "影片編碼優先順序"
+  },
+  "videoHint": {
+    "message": "網站會使用影片有提供、且在清單中排最前面的編碼。取消勾選即可避開某種編碼。"
+  },
+  "useRecommended": {
+    "message": "使用建議順序"
+  },
+  "skipLow": {
+    "message": "略過只提供低解析度影片的編碼（YouTube）"
+  },
+  "otherSites": {
+    "message": "在 YouTube 以外的網站，H.264 一律保留作為備用。若影片無法播放，請在該網站關閉本擴充功能。"
+  },
+  "recommended": {
+    "message": "建議"
+  },
+  "hardware": {
+    "message": "硬體"
+  },
+  "software": {
+    "message": "軟體"
+  },
+  "notSupported": {
+    "message": "不支援"
+  },
+  "useCodec": {
+    "message": "使用 $1"
+  },
+  "moveUp": {
+    "message": "上移：$1"
+  },
+  "moveDown": {
+    "message": "下移：$1"
+  },
+  "reasonUnsupported": {
+    "message": "您的瀏覽器無法播放 $1。"
+  },
+  "reasonHwBest": {
+    "message": "建議：繪圖晶片可硬體解碼 $1，影片順暢，省電又安靜。"
+  },
+  "reasonHw": {
+    "message": "繪圖晶片也能硬體解碼 $1。"
+  },
+  "reasonSwBest": {
+    "message": "建議：本機沒有硬體解碼，$1 對處理器負擔最小。"
+  },
+  "reasonSw": {
+    "message": "不建議：$1 必須由處理器解碼，耗電和發熱較多。"
+  },
+  "noteAv1": {
+    "message": "AV1 在相同資料量下畫質最好。"
+  },
+  "noteVp9": {
+    "message": "VP9 比 H.264 清晰，在 YouTube 上可達 4K 和 8K。"
+  },
+  "noteH264": {
+    "message": "H.264 幾乎處處可播，但 YouTube 只提供到 1080p。"
+  },
+  "siteOn": {
+    "message": "已在 $1 啟用"
+  },
+  "reload": {
+    "message": "重新載入頁面"
+  },
+  "applies": {
+    "message": "套用於之後開啟或重新載入的影片。所有資料只留在您的瀏覽器中。"
+  },
+  "reset": {
+    "message": "還原預設值"
+  },
+  "coffee": {
+    "message": "免費、開源、無廣告。如果它幫您省電或讓風扇安靜了，請我喝杯咖啡就是很棒的感謝。"
+  },
+  "buyCoffee": {
+    "message": "請我喝杯咖啡"
+  }
+}

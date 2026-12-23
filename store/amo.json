@@ -1,0 +1,5 @@
+{
+  "categories": ["photos-music-videos"],
+  "summary": { "en-US": "Choose VP9, H.264 or AV1 for web video, on YouTube and other sites. Smoother playback, less processor load and battery use." },
+  "version": { "license": "Apache-2.0" }
+}

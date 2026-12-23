@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264 (YouTube 등)"
+  },
+  "extDesc": {
+    "message": "YouTube 등 웹 동영상의 VP9, H.264, AV1 코덱을 선택하세요. 더 부드러운 재생, 적은 CPU·배터리 사용."
+  },
+  "device": {
+    "message": "이 기기: $1 · CPU 스레드 $2개"
+  },
+  "gpuUnknown": {
+    "message": "그래픽 칩 알 수 없음"
+  },
+  "videoTitle": {
+    "message": "동영상 코덱 우선순위"
+  },
+  "videoHint": {
+    "message": "사이트는 동영상에 있는 코덱 중 목록에서 가장 위의 것을 사용합니다. 피하려면 선택을 해제하세요."
+  },
+  "useRecommended": {
+    "message": "권장 순서 사용"
+  },
+  "skipLow": {
+    "message": "낮은 해상도만 제공하는 코덱 건너뛰기 (YouTube)"
+  },
+  "otherSites": {
+    "message": "YouTube 외의 사이트에서는 H.264가 예비로 유지됩니다. 동영상이 재생되지 않으면 해당 사이트에서 확장 프로그램을 끄세요."
+  },
+  "recommended": {
+    "message": "권장"
+  },
+  "hardware": {
+    "message": "하드웨어"
+  },
+  "software": {
+    "message": "소프트웨어"
+  },
+  "notSupported": {
+    "message": "지원 안 함"
+  },
+  "useCodec": {
+    "message": "$1 사용"
+  },
+  "moveUp": {
+    "message": "위로: $1"
+  },
+  "moveDown": {
+    "message": "아래로: $1"
+  },
+  "reasonUnsupported": {
+    "message": "이 브라우저는 $1을(를) 재생할 수 없습니다."
+  },
+  "reasonHwBest": {
+    "message": "권장: 그래픽 칩이 $1을(를) 하드웨어로 처리해 영상이 부드럽고 배터리와 팬에 부담이 적습니다."
+  },
+  "reasonHw": {
+    "message": "그래픽 칩은 $1도 하드웨어로 처리합니다."
+  },
+  "reasonSwBest": {
+    "message": "권장: 하드웨어 처리가 없으며, $1이(가) CPU에 가장 가볍습니다."
+  },
+  "reasonSw": {
+    "message": "비권장: CPU가 $1을(를) 처리해야 해서 전력 소모와 발열이 늘어납니다."
+  },
+  "noteAv1": {
+    "message": "AV1은 같은 데이터양에서 화질이 가장 좋습니다."
+  },
+  "noteVp9": {
+    "message": "VP9은 H.264보다 선명하며 YouTube에서 4K와 8K까지 제공됩니다."
+  },
+  "noteH264": {
+    "message": "H.264는 거의 어디서나 재생되지만 YouTube에서는 1080p까지만 제공됩니다."
+  },
+  "siteOn": {
+    "message": "$1에서 사용 중"
+  },
+  "reload": {
+    "message": "새로고침"
+  },
+  "applies": {
+    "message": "지금부터 열거나 새로고침하는 동영상에 적용됩니다. 모든 것은 브라우저에 남습니다."
+  },
+  "reset": {
+    "message": "기본값으로"
+  },
+  "coffee": {
+    "message": "무료, 오픈 소스, 광고 없음. 배터리나 팬 소음을 줄여 주었다면 커피 한 잔으로 고마움을 전해 주세요."
+  },
+  "buyCoffee": {
+    "message": "커피 사 주기"
+  }
+}

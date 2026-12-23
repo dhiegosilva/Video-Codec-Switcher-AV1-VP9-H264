@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264 (YouTube i drugo...)"
+  },
+  "extDesc": {
+    "message": "Odaberite VP9, H.264 ili AV1 za video na YouTubeu i drugim stranicama. Glađa reprodukcija, manje opterećenje procesora i baterije."
+  },
+  "device": {
+    "message": "Ovaj uređaj: $1 · niti procesora: $2"
+  },
+  "gpuUnknown": {
+    "message": "nepoznat grafički čip"
+  },
+  "videoTitle": {
+    "message": "Redoslijed video kodeka"
+  },
+  "videoHint": {
+    "message": "Stranice koriste prvi kodek s popisa koji videozapis ima. Uklonite kvačicu da izbjegnete kodek."
+  },
+  "useRecommended": {
+    "message": "Koristi preporučeni redoslijed"
+  },
+  "skipLow": {
+    "message": "Preskoči kodek koji videozapis nudi samo u niskoj razlučivosti (YouTube)"
+  },
+  "otherSites": {
+    "message": "Na drugim stranicama osim YouTubea H.264 ostaje kao rezerva. Ako se video ne reproducira, isključite proširenje za tu stranicu."
+  },
+  "recommended": {
+    "message": "preporučeno"
+  },
+  "hardware": {
+    "message": "hardverski"
+  },
+  "software": {
+    "message": "softverski"
+  },
+  "notSupported": {
+    "message": "nije podržano"
+  },
+  "useCodec": {
+    "message": "Koristi $1"
+  },
+  "moveUp": {
+    "message": "Pomakni gore: $1"
+  },
+  "moveDown": {
+    "message": "Pomakni dolje: $1"
+  },
+  "reasonUnsupported": {
+    "message": "Vaš preglednik ne može reproducirati $1."
+  },
+  "reasonHwBest": {
+    "message": "Preporučeno: grafički čip dekodira $1 hardverski, pa je video gladak i štedi bateriju i ventilator."
+  },
+  "reasonHw": {
+    "message": "Grafički čip hardverski dekodira i $1."
+  },
+  "reasonSwBest": {
+    "message": "Preporučeno: ovdje se ništa ne dekodira hardverski, a $1 najmanje opterećuje procesor."
+  },
+  "reasonSw": {
+    "message": "Ne preporučuje se: procesor bi morao dekodirati $1, uz veću potrošnju i toplinu."
+  },
+  "noteAv1": {
+    "message": "AV1 daje najbolju sliku uz istu količinu podataka."
+  },
+  "noteVp9": {
+    "message": "VP9 je oštriji od H.264 i na YouTubeu ide do 4K i 8K."
+  },
+  "noteH264": {
+    "message": "H.264 radi gotovo svugdje; YouTube ga nudi samo do 1080p."
+  },
+  "siteOn": {
+    "message": "Aktivno na $1"
+  },
+  "reload": {
+    "message": "Ponovno učitaj"
+  },
+  "applies": {
+    "message": "Vrijedi za videozapise koje od sada otvorite ili ponovno učitate. Sve ostaje u pregledniku."
+  },
+  "reset": {
+    "message": "Vrati zadano"
+  },
+  "coffee": {
+    "message": "Besplatno, otvorenog koda i bez oglasa. Ako štedi bateriju ili buku ventilatora, kava je lijep način da kažete hvala."
+  },
+  "buyCoffee": {
+    "message": "Počasti me kavom"
+  }
+}

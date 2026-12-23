@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264 (YouTube và hơn nữa...)"
+  },
+  "extDesc": {
+    "message": "Chọn VP9, H.264 hoặc AV1 cho video web trên YouTube và trang khác. Phát mượt hơn, ít tốn CPU và pin hơn."
+  },
+  "device": {
+    "message": "Thiết bị này: $1 · $2 luồng CPU"
+  },
+  "gpuUnknown": {
+    "message": "không rõ chip đồ họa"
+  },
+  "videoTitle": {
+    "message": "Thứ tự ưu tiên codec video"
+  },
+  "videoHint": {
+    "message": "Trang web dùng codec đầu tiên trong danh sách mà video có. Bỏ chọn để tránh một codec."
+  },
+  "useRecommended": {
+    "message": "Dùng thứ tự đề xuất"
+  },
+  "skipLow": {
+    "message": "Bỏ qua codec chỉ có video ở độ phân giải thấp (YouTube)"
+  },
+  "otherSites": {
+    "message": "Ở các trang ngoài YouTube, H.264 vẫn là phương án dự phòng. Nếu video không phát, hãy tắt tiện ích cho trang đó."
+  },
+  "recommended": {
+    "message": "đề xuất"
+  },
+  "hardware": {
+    "message": "phần cứng"
+  },
+  "software": {
+    "message": "phần mềm"
+  },
+  "notSupported": {
+    "message": "không hỗ trợ"
+  },
+  "useCodec": {
+    "message": "Dùng $1"
+  },
+  "moveUp": {
+    "message": "Đưa lên: $1"
+  },
+  "moveDown": {
+    "message": "Đưa xuống: $1"
+  },
+  "reasonUnsupported": {
+    "message": "Trình duyệt không phát được $1."
+  },
+  "reasonHwBest": {
+    "message": "Đề xuất: chip đồ họa giải mã $1 bằng phần cứng nên video mượt, đỡ tốn pin và quạt."
+  },
+  "reasonHw": {
+    "message": "Chip đồ họa cũng giải mã $1 bằng phần cứng."
+  },
+  "reasonSwBest": {
+    "message": "Đề xuất: ở đây không có giải mã phần cứng, và $1 nhẹ nhất cho bộ xử lý."
+  },
+  "reasonSw": {
+    "message": "Không nên: bộ xử lý sẽ phải giải mã $1, tốn điện và nóng hơn."
+  },
+  "noteAv1": {
+    "message": "AV1 cho hình ảnh tốt nhất với cùng lượng dữ liệu."
+  },
+  "noteVp9": {
+    "message": "VP9 nét hơn H.264 và lên tới 4K, 8K trên YouTube."
+  },
+  "noteH264": {
+    "message": "H.264 phát được gần như mọi nơi; YouTube chỉ cung cấp tới 1080p."
+  },
+  "siteOn": {
+    "message": "Đang bật trên $1"
+  },
+  "reload": {
+    "message": "Tải lại trang"
+  },
+  "applies": {
+    "message": "Áp dụng cho video bạn mở hoặc tải lại từ bây giờ. Mọi thứ nằm trong trình duyệt của bạn."
+  },
+  "reset": {
+    "message": "Đặt lại"
+  },
+  "coffee": {
+    "message": "Miễn phí, mã nguồn mở, không quảng cáo. Nếu giúp đỡ tốn pin hay ồn quạt, một ly cà phê là lời cảm ơn dễ thương."
+  },
+  "buyCoffee": {
+    "message": "Mời tôi một ly cà phê"
+  }
+}

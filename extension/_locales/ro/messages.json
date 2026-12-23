@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264 (YouTube și altele...)"
+  },
+  "extDesc": {
+    "message": "Alege VP9, H.264 sau AV1 pentru video web, pe YouTube și alte site-uri. Redare mai fluidă, mai puțin procesor și baterie."
+  },
+  "device": {
+    "message": "Acest dispozitiv: $1 · $2 fire de execuție"
+  },
+  "gpuUnknown": {
+    "message": "cip grafic necunoscut"
+  },
+  "videoTitle": {
+    "message": "Prioritatea codecurilor video"
+  },
+  "videoHint": {
+    "message": "Site-urile folosesc primul codec din listă pe care îl are videoclipul. Debifează un codec pentru a-l evita."
+  },
+  "useRecommended": {
+    "message": "Folosește ordinea recomandată"
+  },
+  "skipLow": {
+    "message": "Sari peste un codec care oferă videoclipul doar la rezoluție mică (YouTube)"
+  },
+  "otherSites": {
+    "message": "Pe alte site-uri decât YouTube, H.264 rămâne disponibil ca rezervă. Dacă un videoclip nu rulează, dezactivează extensia pe acel site."
+  },
+  "recommended": {
+    "message": "recomandat"
+  },
+  "hardware": {
+    "message": "hardware"
+  },
+  "software": {
+    "message": "software"
+  },
+  "notSupported": {
+    "message": "incompatibil"
+  },
+  "useCodec": {
+    "message": "Folosește $1"
+  },
+  "moveUp": {
+    "message": "Mută în sus: $1"
+  },
+  "moveDown": {
+    "message": "Mută în jos: $1"
+  },
+  "reasonUnsupported": {
+    "message": "Browserul tău nu poate reda $1."
+  },
+  "reasonHwBest": {
+    "message": "Recomandat: cipul grafic decodează $1 în hardware, deci video fluid, blând cu bateria și ventilatorul."
+  },
+  "reasonHw": {
+    "message": "Cipul grafic decodează în hardware și $1."
+  },
+  "reasonSwBest": {
+    "message": "Recomandat: aici nimic nu se decodează în hardware, iar $1 e cel mai ușor pentru procesor."
+  },
+  "reasonSw": {
+    "message": "Nerecomandat: procesorul ar trebui să decodeze $1, cu mai mult consum și căldură."
+  },
+  "noteAv1": {
+    "message": "AV1 oferă cea mai bună imagine la aceeași cantitate de date."
+  },
+  "noteVp9": {
+    "message": "VP9 e mai clar decât H.264 și ajunge la 4K și 8K pe YouTube."
+  },
+  "noteH264": {
+    "message": "H.264 rulează aproape peste tot; YouTube îl oferă doar până la 1080p."
+  },
+  "siteOn": {
+    "message": "Activ pe $1"
+  },
+  "reload": {
+    "message": "Reîncarcă pagina"
+  },
+  "applies": {
+    "message": "Se aplică videoclipurilor deschise sau reîncărcate de acum înainte. Totul rămâne în browser."
+  },
+  "reset": {
+    "message": "Resetează"
+  },
+  "coffee": {
+    "message": "Gratuit, open source și fără reclame. Dacă economisește baterie sau zgomot de ventilator, o cafea e un mod frumos de a mulțumi."
+  },
+  "buyCoffee": {
+    "message": "Fă-mi cinste cu o cafea"
+  }
+}

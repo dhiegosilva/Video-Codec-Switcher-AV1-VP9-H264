@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264 (YouTube ja muut...)"
+  },
+  "extDesc": {
+    "message": "Valitse VP9, H.264 tai AV1 verkkovideoihin YouTubessa ja muilla sivuilla. Sujuvampi toisto, vähemmän suoritin- ja akkukuormaa."
+  },
+  "device": {
+    "message": "Tämä laite: $1 · suorittimen säikeitä: $2"
+  },
+  "gpuUnknown": {
+    "message": "tuntematon näytönohjain"
+  },
+  "videoTitle": {
+    "message": "Videokoodekkien järjestys"
+  },
+  "videoHint": {
+    "message": "Sivut käyttävät luettelon ensimmäistä koodekkia, joka videolle löytyy. Poista valinta välttääksesi koodekin."
+  },
+  "useRecommended": {
+    "message": "Käytä suositeltua järjestystä"
+  },
+  "skipLow": {
+    "message": "Ohita koodekki, joka tarjoaa videon vain pienellä tarkkuudella (YouTube)"
+  },
+  "otherSites": {
+    "message": "Muilla kuin YouTube-sivuilla H.264 pysyy varavaihtoehtona. Jos video ei toistu, poista laajennus käytöstä kyseisellä sivulla."
+  },
+  "recommended": {
+    "message": "suositus"
+  },
+  "hardware": {
+    "message": "laitteisto"
+  },
+  "software": {
+    "message": "ohjelmisto"
+  },
+  "notSupported": {
+    "message": "ei tuettu"
+  },
+  "useCodec": {
+    "message": "Käytä: $1"
+  },
+  "moveUp": {
+    "message": "Siirrä ylös: $1"
+  },
+  "moveDown": {
+    "message": "Siirrä alas: $1"
+  },
+  "reasonUnsupported": {
+    "message": "Selaimesi ei pysty toistamaan muotoa $1."
+  },
+  "reasonHwBest": {
+    "message": "Suositus: näytönohjain purkaa muodon $1 laitteistolla, joten kuva on sujuva ja säästää akkua ja tuuletinta."
+  },
+  "reasonHw": {
+    "message": "Näytönohjain purkaa myös muodon $1 laitteistolla."
+  },
+  "reasonSwBest": {
+    "message": "Suositus: mitään ei pureta laitteistolla, ja $1 on suorittimelle kevyin."
+  },
+  "reasonSw": {
+    "message": "Ei suositella: suoritin joutuisi purkamaan muodon $1, mikä kuluttaa virtaa ja lämmittää."
+  },
+  "noteAv1": {
+    "message": "AV1 antaa parhaan kuvan samalla datamäärällä."
+  },
+  "noteVp9": {
+    "message": "VP9 on H.264:ää terävämpi ja yltää YouTubessa 4K- ja 8K-tarkkuuteen."
+  },
+  "noteH264": {
+    "message": "H.264 toimii lähes kaikkialla; YouTube tarjoaa sitä vain 1080p-tarkkuuteen asti."
+  },
+  "siteOn": {
+    "message": "Käytössä: $1"
+  },
+  "reload": {
+    "message": "Lataa sivu uudelleen"
+  },
+  "applies": {
+    "message": "Koskee videoita, jotka avaat tai lataat uudelleen tästä lähtien. Kaikki pysyy selaimessasi."
+  },
+  "reset": {
+    "message": "Palauta oletukset"
+  },
+  "coffee": {
+    "message": "Ilmainen, avoin ja mainokseton. Jos se säästää akkua tai tuulettimen ääntä, kahvi on mukava kiitos."
+  },
+  "buyCoffee": {
+    "message": "Tarjoa kahvi"
+  }
+}

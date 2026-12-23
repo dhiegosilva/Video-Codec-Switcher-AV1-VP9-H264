@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264 (YouTube en meer...)"
+  },
+  "extDesc": {
+    "message": "Kies VP9, H.264 of AV1 voor webvideo, op YouTube en andere sites. Vloeiender beeld, minder processorbelasting en accuverbruik."
+  },
+  "device": {
+    "message": "Dit apparaat: $1 · $2 CPU-threads"
+  },
+  "gpuUnknown": {
+    "message": "grafische chip onbekend"
+  },
+  "videoTitle": {
+    "message": "Voorkeur voor videocodecs"
+  },
+  "videoHint": {
+    "message": "Sites gebruiken de eerste codec in de lijst die een video heeft. Vink een codec uit om die te vermijden."
+  },
+  "useRecommended": {
+    "message": "Aanbevolen volgorde gebruiken"
+  },
+  "skipLow": {
+    "message": "Codec overslaan die een video alleen in lage resolutie biedt (YouTube)"
+  },
+  "otherSites": {
+    "message": "Op andere sites dan YouTube blijft H.264 beschikbaar als terugval. Speelt een video niet, zet de extensie dan uit voor die site."
+  },
+  "recommended": {
+    "message": "aanbevolen"
+  },
+  "hardware": {
+    "message": "hardware"
+  },
+  "software": {
+    "message": "software"
+  },
+  "notSupported": {
+    "message": "niet ondersteund"
+  },
+  "useCodec": {
+    "message": "$1 gebruiken"
+  },
+  "moveUp": {
+    "message": "Omhoog: $1"
+  },
+  "moveDown": {
+    "message": "Omlaag: $1"
+  },
+  "reasonUnsupported": {
+    "message": "Je browser kan $1 niet afspelen."
+  },
+  "reasonHwBest": {
+    "message": "Aanbevolen: je grafische chip decodeert $1 in hardware, dus soepel beeld en zuinig voor accu en ventilator."
+  },
+  "reasonHw": {
+    "message": "Je grafische chip decodeert ook $1 in hardware."
+  },
+  "reasonSwBest": {
+    "message": "Aanbevolen: hier wordt niets in hardware gedecodeerd en $1 is het lichtst voor je processor."
+  },
+  "reasonSw": {
+    "message": "Niet aanbevolen: je processor zou $1 moeten decoderen, met meer verbruik en warmte."
+  },
+  "noteAv1": {
+    "message": "AV1 geeft het beste beeld bij dezelfde hoeveelheid data."
+  },
+  "noteVp9": {
+    "message": "VP9 is scherper dan H.264 en gaat op YouTube tot 4K en 8K."
+  },
+  "noteH264": {
+    "message": "H.264 speelt bijna overal; YouTube biedt het alleen tot 1080p."
+  },
+  "siteOn": {
+    "message": "Actief op $1"
+  },
+  "reload": {
+    "message": "Pagina herladen"
+  },
+  "applies": {
+    "message": "Geldt voor video's die je vanaf nu opent of herlaadt. Alles blijft in je browser."
+  },
+  "reset": {
+    "message": "Standaard herstellen"
+  },
+  "coffee": {
+    "message": "Gratis, open source en zonder reclame. Bespaart het accu of ventilatorlawaai, dan is een koffie een leuke manier om te bedanken."
+  },
+  "buyCoffee": {
+    "message": "Trakteer me op een koffie"
+  }
+}

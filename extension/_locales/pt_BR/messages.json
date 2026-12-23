@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264 (YouTube e mais...)"
+  },
+  "extDesc": {
+    "message": "Escolha VP9, H.264 ou AV1 para vídeos na web, no YouTube e em outros sites. Reprodução mais fluida, menos CPU e bateria."
+  },
+  "device": {
+    "message": "Este aparelho: $1 · $2 threads de CPU"
+  },
+  "gpuUnknown": {
+    "message": "chip gráfico desconhecido"
+  },
+  "videoTitle": {
+    "message": "Prioridade dos codecs de vídeo"
+  },
+  "videoHint": {
+    "message": "Os sites usam o primeiro codec da lista que o vídeo tiver. Desmarque um codec para evitá-lo."
+  },
+  "useRecommended": {
+    "message": "Usar a ordem recomendada"
+  },
+  "skipLow": {
+    "message": "Pular um codec que só oferece o vídeo em baixa resolução (YouTube)"
+  },
+  "otherSites": {
+    "message": "Em sites fora do YouTube, o H.264 continua disponível como reserva. Se um vídeo não tocar, desligue a extensão nesse site."
+  },
+  "recommended": {
+    "message": "recomendado"
+  },
+  "hardware": {
+    "message": "hardware"
+  },
+  "software": {
+    "message": "software"
+  },
+  "notSupported": {
+    "message": "sem suporte"
+  },
+  "useCodec": {
+    "message": "Usar $1"
+  },
+  "moveUp": {
+    "message": "Subir: $1"
+  },
+  "moveDown": {
+    "message": "Descer: $1"
+  },
+  "reasonUnsupported": {
+    "message": "Seu navegador não reproduz $1."
+  },
+  "reasonHwBest": {
+    "message": "Recomendado: seu chip gráfico decodifica $1 por hardware; o vídeo fica fluido e poupa bateria e ventoinha."
+  },
+  "reasonHw": {
+    "message": "Seu chip gráfico também decodifica $1 por hardware."
+  },
+  "reasonSwBest": {
+    "message": "Recomendado: nada é decodificado por hardware aqui, e $1 é o mais leve para o processador."
+  },
+  "reasonSw": {
+    "message": "Não recomendado: o processador teria que decodificar $1, gastando mais energia e esquentando mais."
+  },
+  "noteAv1": {
+    "message": "AV1 entrega a melhor imagem com a mesma quantidade de dados."
+  },
+  "noteVp9": {
+    "message": "VP9 é mais nítido que H.264 e chega a 4K e 8K no YouTube."
+  },
+  "noteH264": {
+    "message": "H.264 toca em quase tudo; o YouTube só o oferece até 1080p."
+  },
+  "siteOn": {
+    "message": "Ativo em $1"
+  },
+  "reload": {
+    "message": "Recarregar página"
+  },
+  "applies": {
+    "message": "Vale para os vídeos que você abrir ou recarregar a partir de agora. Tudo fica no seu navegador."
+  },
+  "reset": {
+    "message": "Restaurar padrão"
+  },
+  "coffee": {
+    "message": "Grátis, de código aberto e sem anúncios. Se poupa bateria ou barulho da ventoinha, um café é um jeito gentil de agradecer."
+  },
+  "buyCoffee": {
+    "message": "Me pague um café"
+  }
+}

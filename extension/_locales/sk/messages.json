@@ -1,0 +1,92 @@
+{
+  "extName": {
+    "message": "Video Codec Switcher AV1/VP9/H264 (YouTube a ďalšie...)"
+  },
+  "extDesc": {
+    "message": "Vyberte VP9, H.264 alebo AV1 pre video na YouTube aj iných weboch. Plynulejšie prehrávanie, menšia záťaž procesora a batérie."
+  },
+  "device": {
+    "message": "Toto zariadenie: $1 · vlákna procesora: $2"
+  },
+  "gpuUnknown": {
+    "message": "neznámy grafický čip"
+  },
+  "videoTitle": {
+    "message": "Priorita video kodekov"
+  },
+  "videoHint": {
+    "message": "Weby použijú prvý kodek zo zoznamu, ktorý video ponúka. Zrušením začiarknutia sa kodeku vyhnete."
+  },
+  "useRecommended": {
+    "message": "Použiť odporúčané poradie"
+  },
+  "skipLow": {
+    "message": "Preskočiť kodek, ktorý video ponúka len v nízkom rozlíšení (YouTube)"
+  },
+  "otherSites": {
+    "message": "Na iných weboch než YouTube zostáva H.264 ako záloha. Ak sa video neprehrá, vypnite pre daný web rozšírenie."
+  },
+  "recommended": {
+    "message": "odporúčané"
+  },
+  "hardware": {
+    "message": "hardvérovo"
+  },
+  "software": {
+    "message": "softvérovo"
+  },
+  "notSupported": {
+    "message": "nepodporované"
+  },
+  "useCodec": {
+    "message": "Používať $1"
+  },
+  "moveUp": {
+    "message": "Vyššie: $1"
+  },
+  "moveDown": {
+    "message": "Nižšie: $1"
+  },
+  "reasonUnsupported": {
+    "message": "Váš prehliadač nedokáže prehrať $1."
+  },
+  "reasonHwBest": {
+    "message": "Odporúčané: grafický čip dekóduje $1 hardvérovo, obraz je plynulý a šetrí batériu aj ventilátor."
+  },
+  "reasonHw": {
+    "message": "Grafický čip dekóduje hardvérovo aj $1."
+  },
+  "reasonSwBest": {
+    "message": "Odporúčané: nič sa tu nedekóduje hardvérovo a $1 zaťažuje procesor najmenej."
+  },
+  "reasonSw": {
+    "message": "Neodporúčané: $1 by musel dekódovať procesor, s vyššou spotrebou a teplom."
+  },
+  "noteAv1": {
+    "message": "AV1 dáva najlepší obraz pri rovnakom množstve dát."
+  },
+  "noteVp9": {
+    "message": "VP9 je ostrejší než H.264 a na YouTube ide až do 4K a 8K."
+  },
+  "noteH264": {
+    "message": "H.264 sa prehrá takmer všade; YouTube ho ponúka len do 1080p."
+  },
+  "siteOn": {
+    "message": "Aktívne na $1"
+  },
+  "reload": {
+    "message": "Obnoviť stránku"
+  },
+  "applies": {
+    "message": "Platí pre videá otvorené alebo obnovené od tejto chvíle. Všetko zostáva v prehliadači."
+  },
+  "reset": {
+    "message": "Obnoviť predvolené"
+  },
+  "coffee": {
+    "message": "Zadarmo, otvorený kód a bez reklám. Ak to šetrí batériu alebo hluk ventilátora, káva je milé poďakovanie."
+  },
+  "buyCoffee": {
+    "message": "Kúpte mi kávu"
+  }
+}
