@@ -123,7 +123,7 @@
     "message": "已封鎖"
   },
   "dropped": {
-    "message": "掉格:$1"
+    "message": "掉格數：$1"
   },
   "syncLabel": {
     "message": "與我的瀏覽器帳戶同步設定"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "只有同時勾選 VP9 時,YouTube 才會使用 AV1。"
+  },
+  "showBadge": {
+    "message": "在工具列圖示上顯示正在播放的編解碼器"
+  },
+  "whyRefused": {
+    "message": "影片伺服器不允許讀取該檔案。"
+  },
+  "whyEncrypted": {
+    "message": "此串流已加密。"
+  },
+  "whyFormat": {
+    "message": "無法辨識編解碼器。"
+  },
+  "whyWorker": {
+    "message": "網頁在背景工作執行緒中建立此串流，無法讀取。"
+  },
+  "whyLive": {
+    "message": "即時連線（通話或攝影機）。"
+  },
+  "switchTo": {
+    "message": "掉格了嗎？在此網站使用 $1"
   }
 }

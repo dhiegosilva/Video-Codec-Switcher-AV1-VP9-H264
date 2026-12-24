@@ -123,7 +123,7 @@
     "message": "letiltva"
   },
   "dropped": {
-    "message": "kihagyott képkockák: $1"
+    "message": "Eldobott képkockák: $1"
   },
   "syncLabel": {
     "message": "Beállítások szinkronizálása a böngészőfiókommal"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "A YouTube csak akkor használ AV1-et, ha a VP9 is be van jelölve."
+  },
+  "showBadge": {
+    "message": "A lejátszott kodek megjelenítése az eszköztár ikonján"
+  },
+  "whyRefused": {
+    "message": "A videokiszolgáló nem engedte a fájl olvasását."
+  },
+  "whyEncrypted": {
+    "message": "Az adatfolyam titkosított."
+  },
+  "whyFormat": {
+    "message": "A kodek nem ismerhető fel."
+  },
+  "whyWorker": {
+    "message": "Az oldal ezt az adatfolyamot háttérfolyamatban állítja össze, ahová nem lehet belátni."
+  },
+  "whyLive": {
+    "message": "Élő kapcsolat (hívás vagy kamera)."
+  },
+  "switchTo": {
+    "message": "Képkockák vesznek el? $1 használata ezen a webhelyen"
   }
 }

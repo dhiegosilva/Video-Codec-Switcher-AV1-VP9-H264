@@ -123,7 +123,7 @@
     "message": "đã chặn"
   },
   "dropped": {
-    "message": "$1 khung hình bị rớt"
+    "message": "Khung hình bị rớt: $1"
   },
   "syncLabel": {
     "message": "Đồng bộ cài đặt với tài khoản trình duyệt"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube chỉ dùng AV1 khi VP9 cũng được chọn."
+  },
+  "showBadge": {
+    "message": "Hiện codec đang phát trên biểu tượng thanh công cụ"
+  },
+  "whyRefused": {
+    "message": "Máy chủ video không cho đọc tệp."
+  },
+  "whyEncrypted": {
+    "message": "Luồng này được mã hóa."
+  },
+  "whyFormat": {
+    "message": "Không nhận ra codec."
+  },
+  "whyWorker": {
+    "message": "Trang dựng luồng này trong một worker chạy nền, không truy cập được."
+  },
+  "whyLive": {
+    "message": "Kết nối trực tiếp (cuộc gọi hoặc camera)."
+  },
+  "switchTo": {
+    "message": "Bị rớt khung hình? Dùng $1 trên trang này"
   }
 }

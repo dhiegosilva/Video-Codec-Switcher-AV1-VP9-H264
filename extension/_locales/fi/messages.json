@@ -123,7 +123,7 @@
     "message": "estetty"
   },
   "dropped": {
-    "message": "pudonneita kuvia: $1"
+    "message": "Pudotetut ruudut: $1"
   },
   "syncLabel": {
     "message": "Synkronoi asetukset selaintilini kanssa"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube käyttää AV1:tä vain, kun myös VP9 on valittuna."
+  },
+  "showBadge": {
+    "message": "Näytä toistettava koodekki työkalupalkin kuvakkeessa"
+  },
+  "whyRefused": {
+    "message": "Videopalvelin ei antanut lukea tiedostoa."
+  },
+  "whyEncrypted": {
+    "message": "Suoratoisto on salattu."
+  },
+  "whyFormat": {
+    "message": "Koodekkia ei tunnistettu."
+  },
+  "whyWorker": {
+    "message": "Sivu rakentaa tämän virran taustaprosessissa, johon ei päästä."
+  },
+  "whyLive": {
+    "message": "Reaaliaikainen yhteys (puhelu tai kamera)."
+  },
+  "switchTo": {
+    "message": "Putoaako ruutuja? Käytä tällä sivustolla: $1"
   }
 }

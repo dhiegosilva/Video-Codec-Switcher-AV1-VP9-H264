@@ -123,7 +123,7 @@
     "message": "blokeret"
   },
   "dropped": {
-    "message": "$1 tabte billeder"
+    "message": "Tabte billeder: $1"
   },
   "syncLabel": {
     "message": "Synkroniser indstillinger med min browserkonto"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube bruger kun AV1, når VP9 også er markeret."
+  },
+  "showBadge": {
+    "message": "Vis det afspillede codec på ikonet i værktøjslinjen"
+  },
+  "whyRefused": {
+    "message": "Videoserveren tillod ikke, at filen blev læst."
+  },
+  "whyEncrypted": {
+    "message": "Streamen er krypteret."
+  },
+  "whyFormat": {
+    "message": "Codec ikke genkendt."
+  },
+  "whyWorker": {
+    "message": "Siden bygger denne stream i en baggrundsproces, som ikke kan nås."
+  },
+  "whyLive": {
+    "message": "Direkte forbindelse (opkald eller kamera)."
+  },
+  "switchTo": {
+    "message": "Mister du billeder? Brug $1 på dette websted"
   }
 }

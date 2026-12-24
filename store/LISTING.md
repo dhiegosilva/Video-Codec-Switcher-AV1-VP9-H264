@@ -1,7 +1,7 @@
 # Store listings: paste-ready
 
-Packages: `python3 tools/build.py` writes `dist/video-codec-switcher-chromium-2.1.0.zip` (Chrome, Edge) and
-`dist/video-codec-switcher-firefox-2.1.0.zip` (Firefox). Name and short description come from the package in 31 languages.
+Packages: `python3 tools/build.py` writes `dist/video-codec-switcher-chromium-2.2.0.zip` (Chrome, Edge) and
+`dist/video-codec-switcher-firefox-2.2.0.zip` (Firefox). Name and short description come from the package in 31 languages.
 The long description below is English only.
 
 | Store | Name shown |
@@ -24,7 +24,7 @@ On YouTube the page is offered your first choice, and a video that cannot play w
 On other sites that pick their stream by asking the browser, codecs ranked below your first choice are hidden, and H.264 stays available as a fallback while it is ticked.
 
 SEE WHAT IS PLAYING
-The popup lists the videos on the tab with their codec, resolution and dropped frames.
+The toolbar icon shows the codec of the playing video, coloured by whether your graphics chip can decode it. The popup lists the videos on the tab with their codec, resolution and dropped frames, says why when a codec cannot be told, and offers a better codec when a video drops frames.
 
 SETTINGS PER WEBSITE
 Give a site its own codec order, or switch the extension off there. Optionally sync your settings through your browser account.
@@ -33,7 +33,7 @@ RECOMMENDED FOR YOUR DEVICE
 The popup uses the browser's own decoder test to mark the codec your hardware handles best, and explains why.
 
 PRIVATE AND OPEN
-No data collected, no analytics, no ads. To name a video's codec it may re-read the start of the file the page is already playing. Open source under the MIT licence:
+No data collected, no analytics, no ads. To name a video's codec it may re-read parts of the file the page is already playing. Open source under the MIT licence:
 https://github.com/dhiegosilva/Video-Codec-Switcher-AV1-VP9-H264
 
 Audio is never changed. Not affiliated with or endorsed by YouTube or Google.
@@ -44,7 +44,7 @@ Audio is never changed. Not affiliated with or endorsed by YouTube or Google.
 - **Single purpose:** Let the user choose which video codec (VP9, H.264, AV1) websites stream.
 - **`storage`:** Saves the codec order and the per-site settings, on the device; copied to the browser account only if the user turns on sync.
 - **Access to all sites (`*://*/*`):** Video is streamed by many websites and embedded players. A content script must run before
-  the page's own code to answer its codec-support checks according to the user's order and to refuse unticked codecs. To name a video's codec it may read the first bytes of the video file or playlist the page is playing. Nothing is sent to the developer.
+  the page's own code to answer its codec-support checks according to the user's order and to refuse unticked codecs. To name a video's codec, the extension reads parts of the video file or playlist the page is playing; players often load it from another server than the page, which only the extension (not a page script) may read. This happens for playing videos (toolbar badge, can be turned off), unticked codecs and the open popup. Nothing is sent to the developer.
 - **Remote code:** none.
 - **Data usage:** no user data collected; tick the three certifications.
 - **Privacy policy URL:** https://github.com/dhiegosilva/Video-Codec-Switcher-AV1-VP9-H264/blob/main/PRIVACY.md
@@ -72,7 +72,7 @@ switcher, h264ify. The first submission has to be done on the website.
 API keys from https://addons.mozilla.org/developers/addon/api/key/ (keep them out of the repository):
 
 ```sh
-python3 -m zipfile -e dist/video-codec-switcher-firefox-2.1.0.zip /tmp/vcs-firefox
+python3 -m zipfile -e dist/video-codec-switcher-firefox-2.2.0.zip /tmp/vcs-firefox
 WEB_EXT_API_KEY=... WEB_EXT_API_SECRET=... npx web-ext sign --channel listed --source-dir /tmp/vcs-firefox --amo-metadata store/amo.json
 ```
 

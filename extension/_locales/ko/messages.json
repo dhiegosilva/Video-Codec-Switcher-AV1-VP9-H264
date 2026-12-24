@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube는 VP9도 선택된 경우에만 AV1을 사용합니다."
+  },
+  "showBadge": {
+    "message": "재생 중인 코덱을 도구 모음 아이콘에 표시"
+  },
+  "whyRefused": {
+    "message": "동영상 서버가 파일 읽기를 허용하지 않았습니다."
+  },
+  "whyEncrypted": {
+    "message": "스트림이 암호화되어 있습니다."
+  },
+  "whyFormat": {
+    "message": "코덱을 인식할 수 없습니다."
+  },
+  "whyWorker": {
+    "message": "페이지가 백그라운드 워커에서 스트림을 만들어 확인할 수 없습니다."
+  },
+  "whyLive": {
+    "message": "실시간 연결(통화 또는 카메라)."
+  },
+  "switchTo": {
+    "message": "프레임이 끊기나요? 이 사이트에서 $1 사용"
   }
 }

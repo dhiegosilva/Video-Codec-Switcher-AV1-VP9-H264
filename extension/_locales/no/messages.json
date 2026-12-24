@@ -123,7 +123,7 @@
     "message": "blokkert"
   },
   "dropped": {
-    "message": "$1 tapte bilderammer"
+    "message": "Tapte bilder: $1"
   },
   "syncLabel": {
     "message": "Synkroniser innstillingene med nettleserkontoen min"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube bruker AV1 bare når VP9 også er huket av."
+  },
+  "showBadge": {
+    "message": "Vis kodeken som spilles på verktøylinjeikonet"
+  },
+  "whyRefused": {
+    "message": "Videotjeneren lot ikke filen bli lest."
+  },
+  "whyEncrypted": {
+    "message": "Strømmen er kryptert."
+  },
+  "whyFormat": {
+    "message": "Kodeken ble ikke gjenkjent."
+  },
+  "whyWorker": {
+    "message": "Siden bygger denne strømmen i en bakgrunnsprosess som ikke kan nås."
+  },
+  "whyLive": {
+    "message": "Direkte forbindelse (samtale eller kamera)."
+  },
+  "switchTo": {
+    "message": "Mister du bilder? Bruk $1 på dette nettstedet"
   }
 }

@@ -123,7 +123,7 @@
     "message": "diblokir"
   },
   "dropped": {
-    "message": "$1 frame terlewat"
+    "message": "Frame terlewat: $1"
   },
   "syncLabel": {
     "message": "Sinkronkan setelan dengan akun browser saya"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube hanya memakai AV1 jika VP9 juga dicentang."
+  },
+  "showBadge": {
+    "message": "Tampilkan codec yang diputar pada ikon toolbar"
+  },
+  "whyRefused": {
+    "message": "Server video tidak mengizinkan file dibaca."
+  },
+  "whyEncrypted": {
+    "message": "Streaming ini terenkripsi."
+  },
+  "whyFormat": {
+    "message": "Codec tidak dikenali."
+  },
+  "whyWorker": {
+    "message": "Halaman menyusun streaming ini di worker latar belakang yang tidak bisa dijangkau."
+  },
+  "whyLive": {
+    "message": "Koneksi langsung (panggilan atau kamera)."
+  },
+  "switchTo": {
+    "message": "Frame terlewat? Pakai $1 di situs ini"
   }
 }

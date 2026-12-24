@@ -1,7 +1,7 @@
 // Popup: choose the video codec order.
 //
 // Hardware detection uses only what the browser tells any web page:
-// navigator.mediaCapabilities.decodingInfo() (powerEfficient = decoded by the graphics chip), the
+// navigator.mediaCapabilities.decodingInfo() (decoder.js; powerEfficient = decoded by the graphics chip), the
 // WebGL renderer string and navigator.hardwareConcurrency. Settings stay in this browser, unless you turn on browser sync.
 (() => {
   'use strict';
@@ -9,10 +9,11 @@
   const t = (key, ...subs) => api.i18n.getMessage(key, subs.map(String)) || key;
 
   const VIDEO = [
-    { id: 'av1',  name: 'AV1',         mime: 'video/mp4; codecs="av01.0.08M.08"', note: 'noteAv1' },
-    { id: 'vp9',  name: 'VP9',         mime: 'video/webm; codecs="vp09.00.40.08"', note: 'noteVp9' },
-    { id: 'h264', name: 'H.264 (AVC)', mime: 'video/mp4; codecs="avc1.640028"', note: 'noteH264' },
+    { id: 'av1',  name: 'AV1',         note: 'noteAv1' },
+    { id: 'vp9',  name: 'VP9',         note: 'noteVp9' },
+    { id: 'h264', name: 'H.264 (AVC)', note: 'noteH264' },
   ];
+  const WHY = { refused: 'whyRefused', encrypted: 'whyEncrypted', format: 'whyFormat', worker: 'whyWorker', live: 'whyLive' };
   const DEFAULT_VIDEO = ['vp9', 'h264', 'av1'];
   const QUALITY = ['av1', 'vp9', 'h264'];    // best picture per bit first
   const CPU_COST = ['h264', 'vp9', 'av1'];   // cheapest to decode in software first
@@ -21,7 +22,7 @@
   const threads = navigator.hardwareConcurrency || 0;
   const state = {
     info: {}, order: [], on: new Set(), rec: [], host: '', sync: false,
-    config: { video: DEFAULT_VIDEO, ui: DEFAULT_VIDEO, quality: true, off: [], sites: {} },
+    config: { video: DEFAULT_VIDEO, ui: DEFAULT_VIDEO, quality: true, badge: true, off: [], sites: {} },
   };
 
   function gpuName() {
@@ -36,16 +37,6 @@
       }
       return raw;
     } catch (e) { return ''; }
-  }
-
-  async function probe(c) {
-    try {
-      const r = await navigator.mediaCapabilities.decodingInfo({
-        type: 'media-source',
-        video: { contentType: c.mime, width: 1920, height: 1080, bitrate: 6e6, framerate: 30 },
-      });
-      return { supported: r.supported, hw: r.supported && r.powerEfficient && r.smooth };
-    } catch (e) { return { supported: false, hw: false }; }
   }
 
   function recommend() {
@@ -83,10 +74,12 @@
       video: c.video || DEFAULT_VIDEO,
       ui: c.ui || c.video || DEFAULT_VIDEO,
       quality: c.quality !== false,
+      badge: c.badge !== false,
       off: Array.isArray(c.off) ? c.off : [],
       sites: c.sites && typeof c.sites === 'object' ? c.sites : {},
     };
     $('quality').checked = state.config.quality;
+    $('badge').checked = state.config.badge;
     showScope();
   }
 
@@ -104,7 +97,7 @@
   // ---- tooltip --------------------------------------------------------------------------------
   const tooltip = $('tooltip');
   function showTip(e) {
-    const el = e.target.closest && e.target.closest('.codec');
+    const el = e.target.closest && e.target.closest('[data-tip]');
     if (!el) { tooltip.hidden = true; return; }
     tooltip.textContent = el.dataset.tip;
     tooltip.hidden = false;
@@ -191,12 +184,46 @@
   // ---- this tab: site settings and the videos on it -------------------------------------------
   const frames = new Map();   // frameId -> { items, at }
 
+  let listed = null;
+  // what the graphics chip does with a video of that size and frame rate, once known
+  const measured = new Map();
+  function decoderFor(m) {
+    const fps = globalThis.codecSwitchFps(m.key, m.frames, m.time);
+    const key = `${m.id} ${m.w}x${m.h} ${fps}`;
+    if (!measured.has(key)) {
+      measured.set(key, null);
+      globalThis.codecSwitchDecoder(m.id, m.w, m.h, fps).then((r) => { measured.set(key, r); renderMedia(); });
+    }
+    return measured.get(key);
+  }
+
+  // a stream decoded by the processor that loses frames: the codec this device handles best
+  function better(m, info) {
+    const best = state.rec[0];
+    const losing = m.dropped > 30 && m.dropped > m.frames * 0.03;
+    return state.host && m.kind === 'stream' && m.state === 'playing' && info && !info.hw && losing &&
+      best !== m.id && state.info[best].supported ? best : null;
+  }
+
+  function useHere(id) {
+    const c = state.config;
+    const scope = ownSite() || c;
+    const ticked = [id, ...(scope.video || DEFAULT_VIDEO).filter((x) => x !== id)];
+    c.sites[state.host] = { video: ticked, ui: [id, ...state.order.filter((x) => x !== id)] };
+    c.off = c.off.filter((h) => h !== state.host);
+    $('site-mode').value = 'own';
+    showScope();
+    render();
+    write().then(() => api.tabs.reload(state.tab));
+  }
+
   function renderMedia() {
-    const list = [...frames.values()].filter((f) => Date.now() - f.at < 4000).flatMap((f) => f.items);
+    const list = [...frames.entries()].filter(([, f]) => Date.now() - f.at < 4000)
+      .flatMap(([frame, f]) => f.items.map((m) => ({ ...m, key: `${frame} ${m.id} ${m.w}x${m.h}` })));
     list.sort((a, b) => (b.state !== 'paused') - (a.state !== 'paused') || b.w * b.h - a.w * a.h);
     $('no-media').hidden = list.length > 0;
     $('media').hidden = !list.length;
-    $('media').replaceChildren(...list.slice(0, 5).map((m) => {
+    const rows = list.slice(0, 5).map((m) => {
       const li = document.createElement('li');
       li.className = 'codec';
       const name = document.createElement('span');
@@ -213,16 +240,35 @@
         m.dropped > 0 ? t('dropped', Number(m.dropped)) : '',
       ].filter(Boolean).join(' \u00b7 ');
       name.append(b, detail);
+      if (!m.codec && WHY[m.reason]) {
+        const why = document.createElement('span');
+        why.className = 'detail why';
+        why.textContent = t(WHY[m.reason]);
+        name.append(why);
+      }
       li.append(name);
-      const info = m.id && state.info[m.id];
+      const info = m.id && state.info[m.id] ? decoderFor(m) : null;
       if (m.state === 'blocked' || (info && info.supported)) {
         const chip = document.createElement('span');
         chip.className = `chip ${m.state === 'blocked' ? 'no' : info.hw ? 'hw' : 'sw'}`;
         chip.textContent = t(m.state === 'blocked' ? 'stateBlocked' : info.hw ? 'hardware' : 'software');
         li.append(chip);
       }
+      const other = better(m, info);
+      if (other) {
+        const fix = document.createElement('button');
+        fix.type = 'button';
+        fix.className = 'fix';
+        fix.textContent = t('switchTo', VIDEO.find((x) => x.id === other).name);
+        fix.addEventListener('click', () => useHere(other));
+        li.append(fix);
+      }
       return li;
-    }));
+    });
+    const shown = rows.map((r) => r.textContent).join('\n');
+    if (shown === listed) return;
+    listed = shown;
+    $('media').replaceChildren(...rows);
   }
 
   async function thisTab() {
@@ -233,6 +279,7 @@
     } catch (e) { return; }        // browser pages and the stores have no content script
     if (!host) return;
     state.host = host;
+    state.tab = tab.id;
     showScope();
     render();
     $('site').hidden = false;
@@ -279,10 +326,13 @@
     document.documentElement.lang = api.i18n.getUILanguage();
     document.documentElement.dir = api.i18n.getMessage('@@bidi_dir') || 'ltr';
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    $('about').dataset.tip = ['videoHint', 'otherSites', 'applies'].map((k) => t(k)).join('\n\n');
+    $('about').setAttribute('aria-label', $('about').dataset.tip);
+    $('coffee').dataset.tip = t('coffee');
     const gpu = gpuName();
     $('device').textContent = t('device', gpu || t('gpuUnknown'), threads || '?');
 
-    for (const c of VIDEO) state.info[c.id] = await probe(c);
+    for (const c of VIDEO) state.info[c.id] = await globalThis.codecSwitchDecoder(c.id, 1920, 1080, 30);
     state.rec = recommend();
     adopt(await stored());
     render();
@@ -296,6 +346,7 @@
     render();
   });
   $('quality').addEventListener('change', (e) => { state.config.quality = e.target.checked; write(); });
+  $('badge').addEventListener('change', (e) => { state.config.badge = e.target.checked; write(); });
   $('sync').addEventListener('change', async (e) => {
     state.sync = e.target.checked;
     await api.storage.local.set({ sync: state.sync });

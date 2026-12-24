@@ -123,7 +123,7 @@
     "message": "blockiert"
   },
   "dropped": {
-    "message": "$1 ausgelassene Bilder"
+    "message": "Verlorene Bilder: $1"
   },
   "syncLabel": {
     "message": "Einstellungen mit meinem Browserkonto synchronisieren"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube nutzt AV1 nur, wenn auch VP9 angehakt ist."
+  },
+  "showBadge": {
+    "message": "Abgespielten Codec am Symbol in der Leiste zeigen"
+  },
+  "whyRefused": {
+    "message": "Der Videoserver erlaubt nicht, die Datei zu lesen."
+  },
+  "whyEncrypted": {
+    "message": "Der Stream ist verschlüsselt."
+  },
+  "whyFormat": {
+    "message": "Codec nicht erkannt."
+  },
+  "whyWorker": {
+    "message": "Die Seite baut diesen Stream in einem Hintergrund-Worker auf, außer Reichweite."
+  },
+  "whyLive": {
+    "message": "Live-Verbindung (Anruf oder Kamera)."
+  },
+  "switchTo": {
+    "message": "Bildaussetzer? Auf dieser Website $1 verwenden"
   }
 }

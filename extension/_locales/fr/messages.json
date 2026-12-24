@@ -123,7 +123,7 @@
     "message": "bloqué"
   },
   "dropped": {
-    "message": "$1 images perdues"
+    "message": "Images perdues : $1"
   },
   "syncLabel": {
     "message": "Synchroniser les réglages avec mon compte navigateur"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube n’utilise AV1 que si VP9 est aussi coché."
+  },
+  "showBadge": {
+    "message": "Afficher le codec en cours de lecture sur l'icône"
+  },
+  "whyRefused": {
+    "message": "Le serveur vidéo n'a pas permis de lire le fichier."
+  },
+  "whyEncrypted": {
+    "message": "Le flux est chiffré."
+  },
+  "whyFormat": {
+    "message": "Codec non reconnu."
+  },
+  "whyWorker": {
+    "message": "La page construit ce flux dans un processus en arrière-plan, hors de portée."
+  },
+  "whyLive": {
+    "message": "Connexion en direct (appel ou caméra)."
+  },
+  "switchTo": {
+    "message": "Images perdues ? Utiliser $1 sur ce site"
   }
 }

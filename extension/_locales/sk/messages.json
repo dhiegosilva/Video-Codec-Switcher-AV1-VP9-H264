@@ -123,7 +123,7 @@
     "message": "blokované"
   },
   "dropped": {
-    "message": "vynechané snímky: $1"
+    "message": "Vynechané snímky: $1"
   },
   "syncLabel": {
     "message": "Synchronizovať nastavenia s účtom prehliadača"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube používa AV1, len keď je označený aj VP9."
+  },
+  "showBadge": {
+    "message": "Zobrazovať prehrávaný kodek na ikone v lište"
+  },
+  "whyRefused": {
+    "message": "Videoserver neumožnil súbor prečítať."
+  },
+  "whyEncrypted": {
+    "message": "Stream je šifrovaný."
+  },
+  "whyFormat": {
+    "message": "Kodek sa nepodarilo rozpoznať."
+  },
+  "whyWorker": {
+    "message": "Stránka tento stream zostavuje v procese na pozadí, kam sa nedá dostať."
+  },
+  "whyLive": {
+    "message": "Živé spojenie (hovor alebo kamera)."
+  },
+  "switchTo": {
+    "message": "Vypadávajú snímky? Použiť na tomto webe $1"
   }
 }

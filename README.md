@@ -12,7 +12,7 @@ The page asks the browser which codecs it can play (`MediaSource.isTypeSupported
 `navigator.mediaCapabilities.decodingInfo`). The extension answers according to your order. Audio is never touched.
 
 Unticked codecs are also blocked at playback: `MediaSource` refuses a stream in them, and a video file or HLS playlist in them
-is paused (its codec is read from the first bytes).
+is paused (its codec is read from the file's header or index, also when the file is on another server).
 
 | | YouTube | Every other site |
 |---|---|---|
@@ -23,13 +23,13 @@ is paused (its codec is read from the first bytes).
 On YouTube it also skips a codec that only offers a particular video in low resolution (some have VP9 at 360p only).
 
 The order only matters on sites that offer more than one codec; a site with H.264 only plays H.264 unless you untick it.
-The popup lists the tab's videos with their codec, and each site can have its own settings. Settings can optionally be synced
+The toolbar icon shows the playing video's codec (green: the graphics chip can decode it, orange: the processor does), and the popup lists the tab's videos with their codec, and each site can have its own settings. Settings can optionally be synced
 through the browser account (Brave does not sync extension settings).
 
 DRM streaming services (Netflix, Prime Video, Disney+ and others) are asked through the same browser checks, plus
 `requestMediaKeySystemAccess`. This is tested with the browser's ClearKey module only, not against the services themselves.
 
-Not covered: players that run entirely inside a web worker, and video files whose server does not let the page read them.
+Not covered: players that run entirely inside a web worker, and video files whose server refuses a second request for them.
 
 The popup checks your hardware with the browser's own decoder test and marks a "recommended" codec.
 
@@ -48,8 +48,9 @@ node test/firefox.mjs         # headless Firefox, after build.py
 node store/render.mjs         # icons and store pictures from store/src
 ```
 
-`extension/codec-switch.js` runs in the page, `extension/bridge.js` hands it the settings, `extension/popup.*` is the toolbar
-window, `extension/_locales/` holds the translations (corrections from native speakers are welcome).
+`extension/codec-switch.js` runs in the page, `extension/bridge.js` hands it the settings and handles video files (their codec
+is read by `extension/detect.js`, through `extension/background.js` for files on a server, which also draws the toolbar
+badge), `extension/decoder.js` asks what the graphics chip can do, `extension/popup.*` is the toolbar window, `extension/_locales/` holds the translations (corrections from native speakers are welcome).
 
 Store texts and publishing steps: [store/LISTING.md](store/LISTING.md). Privacy: [PRIVACY.md](PRIVACY.md).
 

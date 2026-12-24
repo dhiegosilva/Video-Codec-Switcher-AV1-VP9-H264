@@ -123,7 +123,7 @@
     "message": "engellendi"
   },
   "dropped": {
-    "message": "$1 kare atlandı"
+    "message": "Atlanan kareler: $1"
   },
   "syncLabel": {
     "message": "Ayarları tarayıcı hesabımla eşitle"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube AV1’i yalnızca VP9 da işaretliyken kullanır."
+  },
+  "showBadge": {
+    "message": "Oynatılan codec'i araç çubuğu simgesinde göster"
+  },
+  "whyRefused": {
+    "message": "Video sunucusu dosyanın okunmasına izin vermedi."
+  },
+  "whyEncrypted": {
+    "message": "Yayın şifreli."
+  },
+  "whyFormat": {
+    "message": "Codec tanınamadı."
+  },
+  "whyWorker": {
+    "message": "Sayfa bu yayını erişilemeyen bir arka plan işleminde oluşturuyor."
+  },
+  "whyLive": {
+    "message": "Canlı bağlantı (arama veya kamera)."
+  },
+  "switchTo": {
+    "message": "Kare mi atlanıyor? Bu sitede $1 kullan"
   }
 }

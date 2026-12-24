@@ -123,7 +123,7 @@
     "message": "blocked"
   },
   "dropped": {
-    "message": "$1 dropped frames"
+    "message": "Dropped frames: $1"
   },
   "syncLabel": {
     "message": "Sync settings with my browser account"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube uses AV1 only while VP9 is also ticked."
+  },
+  "showBadge": {
+    "message": "Show the playing codec on the toolbar icon"
+  },
+  "whyRefused": {
+    "message": "The video server would not let the file be read."
+  },
+  "whyEncrypted": {
+    "message": "The stream is encrypted."
+  },
+  "whyFormat": {
+    "message": "Codec not recognised."
+  },
+  "whyWorker": {
+    "message": "The page builds this stream in a background worker, out of reach."
+  },
+  "whyLive": {
+    "message": "Live connection (call or camera)."
+  },
+  "switchTo": {
+    "message": "Dropping frames? Use $1 on this site"
   }
 }

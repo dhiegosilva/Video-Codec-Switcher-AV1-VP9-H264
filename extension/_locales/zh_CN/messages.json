@@ -123,7 +123,7 @@
     "message": "已拦截"
   },
   "dropped": {
-    "message": "丢帧:$1"
+    "message": "丢帧数：$1"
   },
   "syncLabel": {
     "message": "与我的浏览器账号同步设置"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "只有同时勾选 VP9 时,YouTube 才会使用 AV1。"
+  },
+  "showBadge": {
+    "message": "在工具栏图标上显示正在播放的编解码器"
+  },
+  "whyRefused": {
+    "message": "视频服务器不允许读取该文件。"
+  },
+  "whyEncrypted": {
+    "message": "该视频流已加密。"
+  },
+  "whyFormat": {
+    "message": "无法识别编解码器。"
+  },
+  "whyWorker": {
+    "message": "网页在后台工作线程中构建该视频流，无法读取。"
+  },
+  "whyLive": {
+    "message": "实时连接（通话或摄像头）。"
+  },
+  "switchTo": {
+    "message": "丢帧了？在本网站使用 $1"
   }
 }

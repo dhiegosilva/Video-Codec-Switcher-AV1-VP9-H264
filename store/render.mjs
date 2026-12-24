@@ -7,10 +7,10 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const bin = process.argv[2] || '/opt/brave-bin/brave';
 const jobs = [
-  { src: 'icon.html', out: '../extension/icons/icon128.png', w: 128, h: 128, scale: 1, transparent: true },
+  { src: 'icon.html#store', out: '../extension/icons/icon128.png', w: 128, h: 128, scale: 1, transparent: true },
   { src: 'icon.html', out: '../extension/icons/icon48.png', w: 128, h: 128, scale: 48 / 128, transparent: true },
   { src: 'icon.html', out: '../extension/icons/icon16.png', w: 128, h: 128, scale: 16 / 128, transparent: true },
-  { src: 'icon.html', out: 'assets/edge-logo-300x300.png', w: 128, h: 128, scale: 300 / 128, transparent: true },
+  { src: 'icon.html#store', out: 'assets/edge-logo-300x300.png', w: 128, h: 128, scale: 300 / 128, transparent: true },
   { src: 'promo-small.html', out: 'assets/promo-small-440x280.jpg', w: 440, h: 280, jpeg: true },
   { src: 'screenshot-1.html', out: 'assets/screenshot-1-1280x800.jpg', w: 1280, h: 800, jpeg: true },
   { src: 'screenshot-2.html', out: 'assets/screenshot-2-1280x800.jpg', w: 1280, h: 800, jpeg: true },

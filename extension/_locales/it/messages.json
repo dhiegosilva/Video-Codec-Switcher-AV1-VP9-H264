@@ -123,7 +123,7 @@
     "message": "bloccato"
   },
   "dropped": {
-    "message": "$1 fotogrammi persi"
+    "message": "Fotogrammi persi: $1"
   },
   "syncLabel": {
     "message": "Sincronizza le impostazioni con il mio account del browser"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube usa AV1 solo se è selezionato anche VP9."
+  },
+  "showBadge": {
+    "message": "Mostra sull'icona il codec in riproduzione"
+  },
+  "whyRefused": {
+    "message": "Il server del video non ha permesso di leggere il file."
+  },
+  "whyEncrypted": {
+    "message": "Il flusso è cifrato."
+  },
+  "whyFormat": {
+    "message": "Codec non riconosciuto."
+  },
+  "whyWorker": {
+    "message": "La pagina costruisce questo flusso in un processo in background, non raggiungibile."
+  },
+  "whyLive": {
+    "message": "Connessione dal vivo (chiamata o fotocamera)."
+  },
+  "switchTo": {
+    "message": "Fotogrammi persi? Usa $1 su questo sito"
   }
 }

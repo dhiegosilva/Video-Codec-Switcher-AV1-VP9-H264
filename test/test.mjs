@@ -24,16 +24,36 @@ clip('h264-fast.mp4', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-movflags', '+f
 clip('plain.m3u8', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-g', '60', '-hls_time', '2', '-hls_playlist_type', 'vod');
 fs.writeFileSync(path.join(media, 'master.m3u8'), '#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=300000,CODECS="avc1.64001e"\nplain.m3u8\n');
 clip('vp9.webm', '-c:v', 'libvpx-vp9', '-b:v', '200k', '-deadline', 'realtime');
-const server = http.createServer((q, r) => {
+// a long video: its index (at the end) is larger than the pieces read from the start and the end
+execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc=size=32x32:rate=60:duration=3600', '-c:v', 'libx264',
+  '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', path.join(media, 'long.mp4')]);
+// encrypted HLS whose playlist names no codec
+fs.writeFileSync(path.join(media, 'enc.key'), crypto.randomBytes(16));
+fs.writeFileSync(path.join(media, 'keyinfo'), `enc.key\n${path.join(media, 'enc.key')}\n`);
+clip('enc.m3u8', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-g', '60', '-hls_time', '2', '-hls_playlist_type', 'vod', '-hls_key_info_file',
+  path.join(media, 'keyinfo'), '-hls_segment_filename', path.join(media, 'enc%d.ts'));
+// a stream built inside a web worker, where the page script cannot look
+const WORKER = `<!doctype html><title>t</title><video autoplay muted></video><script>
+  const w = new Worker(URL.createObjectURL(new Blob([\`const ms = new MediaSource(); postMessage(ms.handle, [ms.handle]);\`])));
+  w.onmessage = (e) => { document.querySelector('video').srcObject = e.data; };
+</script>`;
+let cdn = '';
+const serve = (q, r) => {
   const url = new URL(q.url, 'http://x');
+  // as video hosts do: an address on the site that forwards to the file on another server
+  if (url.pathname.startsWith('/get/')) { r.writeHead(302, { location: cdn + path.basename(url.pathname) }); return r.end(); }
   const file = path.join(media, path.basename(url.pathname));
-  if (!/\.(mp4|webm|m3u8|ts)$/.test(file)) {
+  if (url.pathname === '/worker.html') { r.setHeader('content-type', 'text/html'); return r.end(WORKER); }
+  // a host that hands the file to the video element only
+  if (url.pathname.startsWith('/deny/') && q.headers['sec-fetch-dest'] !== 'video') { r.writeHead(403); return r.end(); }
+  if (!/\.(mp4|webm|m3u8|ts|key)$/.test(file)) {
     const v = url.searchParams.get('v');
     r.setHeader('content-type', 'text/html');
-    return r.end(`<!doctype html><title>t</title>${v ? `<video src="/${path.basename(v)}" autoplay muted loop></video>` : ''}`);
+    const src = v && (/^(http|\/get\/|\/deny\/)/.test(v) ? v : `/${path.basename(v)}`);
+    return r.end(`<!doctype html><title>t</title>${v ? `<video src="${src}" autoplay muted loop></video>` : ''}`);
   }
   const data = fs.readFileSync(file);
-  r.setHeader('content-type', { mp4: 'video/mp4', webm: 'video/webm', m3u8: 'application/vnd.apple.mpegurl', ts: 'video/mp2t' }[file.split('.').pop()]);
+  r.setHeader('content-type', { mp4: 'video/mp4', webm: 'video/webm', m3u8: 'application/vnd.apple.mpegurl', ts: 'video/mp2t', key: 'application/octet-stream' }[file.split('.').pop()]);
   r.setHeader('accept-ranges', 'bytes');
   const m = /bytes=(\d*)-(\d*)/.exec(q.headers.range || '');
   if (!m) return r.end(data);
@@ -41,8 +61,13 @@ const server = http.createServer((q, r) => {
   const end = m[1] && m[2] ? Math.min(Number(m[2]), data.length - 1) : data.length - 1;
   r.writeHead(206, { 'content-range': `bytes ${start}-${end}/${data.length}`, 'content-length': end - start + 1 });
   r.end(data.subarray(start, end + 1));
-});
+};
+const server = http.createServer(serve);
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
+// another origin that sends no CORS headers: its files play, but a page's script may not read them
+const other = http.createServer(serve);
+await new Promise((r) => other.listen(0, '127.0.0.1', r));
+cdn = `http://127.0.0.1:${other.address().port}/`;
 const site = `http://localhost:${server.address().port}/`;
 
 let failed = 0;
@@ -166,6 +191,36 @@ await browser('en', async ({ go, js, send, errors }) => {
   await setConfig({ video: ['vp9'], quality: true });
   expect('and is stopped when H.264 is unticked', await blob(), false);
 
+  // files on another server, which the page's own scripts may not read
+  await setConfig({ video: ['vp9'], quality: true });
+  expect('file on another server is stopped', await playing(encodeURIComponent(`${cdn}h264-fast.mp4`)), false);
+  expect('also through a redirect', await playing(encodeURIComponent('/get/h264-fast.mp4')), false);
+  expect('HLS on another server is stopped', await playing(encodeURIComponent(`${cdn}plain.m3u8`)), false);
+  expect('VP9 on another server plays', await playing(encodeURIComponent(`${cdn}vp9.webm`)), true);
+  expect('a long video with its large index at the end is stopped', await playing(encodeURIComponent(`${cdn}long.mp4`)), false);
+  // videos the extension's document listeners cannot hear
+  const hidden = async (place) => {
+    await go(site);
+    return js(`(async () => {
+      const v = document.createElement('video'); v.muted = true; v.loop = true; v.src = '${cdn}h264-fast.mp4';
+      const mode = '${place}';
+      if (mode !== 'detached') { const d = document.createElement('div'); document.body.append(d); d.attachShadow({ mode }).append(v); }
+      v.play().catch(() => {});
+      await new Promise((r) => setTimeout(r, 2000));
+      return !v.paused;
+    })()`);
+  };
+  expect('a video in an open shadow root is stopped', await hidden('open'), false);
+  expect('in a closed one too', await hidden('closed'), false);
+  expect('and one that is not on the page', await hidden('detached'), false);
+  // the page hands over no address and gets no answer
+  expect('the page cannot see what was read', await js(`(async () => {
+    const got = [];
+    ['codecswitch:media', 'codecswitch:video'].forEach((n) => addEventListener(n, (e) => got.push(String(e.detail))));
+    await new Promise((r) => setTimeout(r, 800));
+    return got.join('').includes('h264');
+  })()`), false);
+
   // DRM players (Netflix and others) ask the decryption module
   const DRM = `navigator.requestMediaKeySystemAccess('org.w3.clearkey', [{ initDataTypes: ['cenc'], videoCapabilities: [
       { contentType: 'video/mp4; codecs="avc1.640028"' }, { contentType: 'video/webm; codecs="vp09.00.40.08"' }] }])
@@ -234,6 +289,64 @@ await browser('en', async ({ go, js, send, errors }) => {
   await go(popup); await js(`Promise.all([chrome.storage.local.clear(), chrome.storage.sync.clear()])`);
   await send('Target.closeTarget', { targetId });
 
+  // the popup names the codec of a file on another server
+  await go(popup); await js(`chrome.storage.local.set({config: {video: ['vp9', 'h264', 'av1'], quality: true}})`);
+  const { result: { targetId: far } } = await send('Target.createTarget', { url: `${site}?v=${encodeURIComponent('/get/long.mp4')}` });
+  await sleep(1500);
+  await go(popup, 3500);
+  const farRow = await js(`document.querySelector('#media li')?.textContent || ''`);
+  expect('popup names the codec of a file on another server', /^H\.264.*32.*32/.test(farRow), true);
+  console.log('     row:', JSON.stringify(farRow));
+  await send('Target.closeTarget', { targetId: far });
+
+  // why a codec is unknown
+  await go(popup); await js(`chrome.storage.local.set({config: {video: ['vp9', 'h264', 'av1'], quality: true}})`);
+  const inTab = async (url, run) => {
+    const { result: { targetId: tab } } = await send('Target.createTarget', { url });
+    await sleep(2000);
+    await go(popup, 3500);
+    const out = await run();
+    await send('Target.closeTarget', { targetId: tab });
+    return out;
+  };
+  const why = (url) => inTab(url, () => js(`document.querySelector('#media .why')?.textContent || document.querySelector('#media li')?.textContent || ''`));
+  expect('a server that refuses the file is named', await why(`${site}?v=${encodeURIComponent('/deny/h264-fast.mp4')}`), 'The video server would not let the file be read.');
+  expect('an encrypted stream is named', await why(`${site}?v=enc.m3u8`), 'The stream is encrypted.');
+  expect('a stream built in a worker is named', await why(`${site}worker.html`), 'The page builds this stream in a background worker, out of reach.');
+
+  // the toolbar badge
+  const badges = () => js(`(async () => {
+    const all = await Promise.all((await chrome.tabs.query({})).map(async (t) => [await chrome.action.getBadgeText({ tabId: t.id }), await chrome.action.getTitle({ tabId: t.id })]));
+    return all.filter(([text]) => text);
+  })()`);
+  let seen = await inTab(`${site}?v=h264-fast.mp4`, badges);
+  expect('badge shows the playing codec', seen.map((b) => b[0]), ['264']);
+  expect('its title says size and decoder', /^H\.264 \u00b7 640\u00d7360 \u00b7 (hardware|software)$/.test(seen[0]?.[1] || ''), true);
+  expect('badge for a file on another server', (await inTab(`${site}?v=${encodeURIComponent(`${cdn}vp9.webm`)}`, badges)).map((b) => b[0]), ['VP9']);
+  await js(`chrome.storage.local.set({config: {video: ['vp9', 'h264', 'av1'], badge: false}})`);
+  expect('badge switched off', await inTab(`${site}?v=h264-fast.mp4`, badges), []);
+
+  // the offer to switch codec, for a software-decoded stream that drops frames
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (location.pathname === '/popup.html') {
+    const add = chrome.runtime.onMessage.addListener.bind(chrome.runtime.onMessage);
+    chrome.runtime.onMessage.addListener = (f) => { window.deliver = f; add(f); };
+  }` });
+  const { result: { targetId: plain } } = await send('Target.createTarget', { url: site });
+  await sleep(1200);
+  await go(popup, 2000);
+  const button = await js(`(async () => {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    deliver({ type: 'codecswitch:media', items: [{ kind: 'stream', codec: 'AV1', id: 'av1', state: 'playing', w: 1920, h: 1080, dropped: 500, frames: 1000, time: 10 }] },
+      { tab: { id: tab.id }, frameId: 0 });
+    await new Promise((r) => setTimeout(r, 800));
+    return document.querySelector('#media .fix')?.textContent || '';
+  })()`);
+  expect('offers a codec that suits the device better', button, 'Dropping frames? Use H.264 (AVC) on this site');
+  await js(`document.querySelector('#media .fix').click()`); await sleep(600);
+  expect('and sets it for this site only', await js(`chrome.storage.local.get('config').then((r) => [r.config.video[0], r.config.sites.localhost.video[0]])`), ['vp9', 'h264']);
+  await send('Target.closeTarget', { targetId: plain });
+  await go(popup); await js(`chrome.storage.local.clear()`);
+
   if (!process.env.NO_YOUTUBE) {
     await go('https://www.youtube.com/watch?v=aqz-KE-bpKQ', 9000);
     await js(`(() => { const b = [...document.querySelectorAll('button')].find((x) => /accept all|alle akzeptieren|reject all/i.test(x.textContent)); if (b) b.click(); })()`);
@@ -261,6 +374,7 @@ for (const lang of shots ? ['en', 'de', 'ar', 'ja'] : []) {
 }
 
 server.close();
+other.close();
 fs.rmSync(media, { recursive: true, force: true });
 console.log(failed ? `${failed} FAILED` : 'all passed');
 process.exit(failed ? 1 : 0);

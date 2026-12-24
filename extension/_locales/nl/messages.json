@@ -123,7 +123,7 @@
     "message": "geblokkeerd"
   },
   "dropped": {
-    "message": "$1 overgeslagen frames"
+    "message": "Weggevallen beelden: $1"
   },
   "syncLabel": {
     "message": "Instellingen synchroniseren met mijn browseraccount"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube gebruikt AV1 alleen als VP9 ook is aangevinkt."
+  },
+  "showBadge": {
+    "message": "De spelende codec op het werkbalkpictogram tonen"
+  },
+  "whyRefused": {
+    "message": "De videoserver liet het bestand niet lezen."
+  },
+  "whyEncrypted": {
+    "message": "De stream is versleuteld."
+  },
+  "whyFormat": {
+    "message": "Codec niet herkend."
+  },
+  "whyWorker": {
+    "message": "De pagina bouwt deze stream op in een achtergrondproces, buiten bereik."
+  },
+  "whyLive": {
+    "message": "Liveverbinding (gesprek of camera)."
+  },
+  "switchTo": {
+    "message": "Vallen er beelden weg? $1 gebruiken op deze site"
   }
 }

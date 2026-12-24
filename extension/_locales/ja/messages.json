@@ -123,7 +123,7 @@
     "message": "ブロック中"
   },
   "dropped": {
-    "message": "ドロップフレーム: $1"
+    "message": "コマ落ち: $1"
   },
   "syncLabel": {
     "message": "ブラウザのアカウントと設定を同期"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube は VP9 にもチェックがある場合のみ AV1 を使います。"
+  },
+  "showBadge": {
+    "message": "再生中のコーデックをツールバーのアイコンに表示"
+  },
+  "whyRefused": {
+    "message": "動画サーバーがファイルの読み取りを許可しませんでした。"
+  },
+  "whyEncrypted": {
+    "message": "ストリームは暗号化されています。"
+  },
+  "whyFormat": {
+    "message": "コーデックを認識できません。"
+  },
+  "whyWorker": {
+    "message": "このストリームはページのバックグラウンドワーカーで作られるため、調べられません。"
+  },
+  "whyLive": {
+    "message": "ライブ接続（通話またはカメラ）。"
+  },
+  "switchTo": {
+    "message": "コマ落ちしていますか？このサイトで $1 を使う"
   }
 }

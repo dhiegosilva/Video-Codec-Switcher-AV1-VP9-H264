@@ -123,7 +123,7 @@
     "message": "bloqueado"
   },
   "dropped": {
-    "message": "$1 quadros perdidos"
+    "message": "Quadros perdidos: $1"
   },
   "syncLabel": {
     "message": "Sincronizar as configurações com a conta do navegador"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "O YouTube só usa AV1 se o VP9 também estiver marcado."
+  },
+  "showBadge": {
+    "message": "Mostrar no ícone da barra o codec em reprodução"
+  },
+  "whyRefused": {
+    "message": "O servidor do vídeo não permitiu ler o arquivo."
+  },
+  "whyEncrypted": {
+    "message": "A transmissão está criptografada."
+  },
+  "whyFormat": {
+    "message": "Codec não reconhecido."
+  },
+  "whyWorker": {
+    "message": "A página monta esta transmissão em um processo em segundo plano, fora de alcance."
+  },
+  "whyLive": {
+    "message": "Conexão ao vivo (chamada ou câmera)."
+  },
+  "switchTo": {
+    "message": "Perdendo quadros? Usar $1 neste site"
   }
 }

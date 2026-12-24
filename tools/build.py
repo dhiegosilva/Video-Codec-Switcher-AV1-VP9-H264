@@ -32,6 +32,7 @@ def main():
 
     firefox = json.loads(json.dumps(chrome))
     del firefox["minimum_chrome_version"]
+    firefox["background"] = {"scripts": ["detect.js", "decoder.js", "background.js"]}   # Firefox has no extension service workers
     # addons.mozilla.org allows 50 characters for the name
     firefox["name"] = firefox["action"]["default_title"] = "Video Codec Switcher AV1/VP9/H264"
     firefox["browser_specific_settings"] = {

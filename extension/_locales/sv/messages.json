@@ -123,7 +123,7 @@
     "message": "blockerad"
   },
   "dropped": {
-    "message": "$1 tappade bildrutor"
+    "message": "Tappade bildrutor: $1"
   },
   "syncLabel": {
     "message": "Synkronisera inställningarna med mitt webbläsarkonto"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube använder AV1 bara när även VP9 är markerad."
+  },
+  "showBadge": {
+    "message": "Visa codecen som spelas på ikonen i verktygsfältet"
+  },
+  "whyRefused": {
+    "message": "Videoservern lät inte filen läsas."
+  },
+  "whyEncrypted": {
+    "message": "Strömmen är krypterad."
+  },
+  "whyFormat": {
+    "message": "Codecen kändes inte igen."
+  },
+  "whyWorker": {
+    "message": "Sidan bygger strömmen i en bakgrundsprocess som inte går att nå."
+  },
+  "whyLive": {
+    "message": "Direktanslutning (samtal eller kamera)."
+  },
+  "switchTo": {
+    "message": "Tappas bildrutor? Använd $1 på den här webbplatsen"
   }
 }

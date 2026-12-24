@@ -123,7 +123,7 @@
     "message": "zablokowane"
   },
   "dropped": {
-    "message": "utracone klatki: $1"
+    "message": "Zgubione klatki: $1"
   },
   "syncLabel": {
     "message": "Synchronizuj ustawienia z moim kontem przeglądarki"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube używa AV1 tylko wtedy, gdy zaznaczony jest też VP9."
+  },
+  "showBadge": {
+    "message": "Pokazuj odtwarzany kodek na ikonie paska narzędzi"
+  },
+  "whyRefused": {
+    "message": "Serwer wideo nie pozwolił odczytać pliku."
+  },
+  "whyEncrypted": {
+    "message": "Strumień jest zaszyfrowany."
+  },
+  "whyFormat": {
+    "message": "Nie rozpoznano kodeka."
+  },
+  "whyWorker": {
+    "message": "Strona buduje ten strumień w procesie w tle, poza zasięgiem."
+  },
+  "whyLive": {
+    "message": "Połączenie na żywo (rozmowa lub kamera)."
+  },
+  "switchTo": {
+    "message": "Gubione klatki? Użyj $1 w tej witrynie"
   }
 }

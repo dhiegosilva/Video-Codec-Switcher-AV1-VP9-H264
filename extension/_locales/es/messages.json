@@ -123,7 +123,7 @@
     "message": "bloqueado"
   },
   "dropped": {
-    "message": "$1 fotogramas perdidos"
+    "message": "Fotogramas perdidos: $1"
   },
   "syncLabel": {
     "message": "Sincronizar los ajustes con la cuenta del navegador"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube solo usa AV1 si VP9 también está marcado."
+  },
+  "showBadge": {
+    "message": "Mostrar en el icono de la barra el códec en reproducción"
+  },
+  "whyRefused": {
+    "message": "El servidor del vídeo no permitió leer el archivo."
+  },
+  "whyEncrypted": {
+    "message": "La emisión está cifrada."
+  },
+  "whyFormat": {
+    "message": "Códec no reconocido."
+  },
+  "whyWorker": {
+    "message": "La página crea esta emisión en un proceso en segundo plano, fuera de alcance."
+  },
+  "whyLive": {
+    "message": "Conexión en directo (llamada o cámara)."
+  },
+  "switchTo": {
+    "message": "¿Se pierden fotogramas? Usar $1 en este sitio"
   }
 }

@@ -123,7 +123,7 @@
     "message": "blokirano"
   },
   "dropped": {
-    "message": "izgubljene sličice: $1"
+    "message": "Izgubljene sličice: $1"
   },
   "syncLabel": {
     "message": "Sinkroniziraj postavke s računom preglednika"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube koristi AV1 samo kad je označen i VP9."
+  },
+  "showBadge": {
+    "message": "Prikaži kodek koji se reproducira na ikoni u traci"
+  },
+  "whyRefused": {
+    "message": "Videoposlužitelj nije dopustio čitanje datoteke."
+  },
+  "whyEncrypted": {
+    "message": "Prijenos je šifriran."
+  },
+  "whyFormat": {
+    "message": "Kodek nije prepoznat."
+  },
+  "whyWorker": {
+    "message": "Stranica slaže ovaj prijenos u pozadinskom procesu do kojeg se ne može doći."
+  },
+  "whyLive": {
+    "message": "Veza uživo (poziv ili kamera)."
+  },
+  "switchTo": {
+    "message": "Gube se sličice? Koristi $1 na ovom web-mjestu"
   }
 }

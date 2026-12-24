@@ -2,16 +2,10 @@
 <style>
   html,body{margin:0;width:440px;height:280px;overflow:hidden;font-family:"Noto Sans","DejaVu Sans",sans-serif;color:#f8fafc}
   body{background:radial-gradient(120% 140% at 15% 0%,#334155 0%,#0f172a 60%)}
-  .sw{position:absolute;left:90px;top:34px;width:260px;height:60px;border-radius:30px;background:#1e293b;box-shadow:inset 0 3px 8px rgba(0,0,0,.55),0 0 0 2.5px #475569}
-  .stop{position:absolute;top:26px;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:#64748b}
-  .knob{position:absolute;left:6px;top:6px;width:48px;height:48px;border-radius:50%;background:linear-gradient(160deg,#86efac,#16a34a);box-shadow:0 3px 9px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.35)}
-  .knob:after{content:"";position:absolute;left:19px;top:13px;border-left:18px solid #052e16;border-top:11px solid transparent;border-bottom:11px solid transparent}
-  .lab{position:absolute;top:102px;width:80px;margin-left:-40px;text-align:center;font-weight:800;font-size:19px;color:#94a3b8}
-  .lab.on{color:#f8fafc}
+  .icon{position:absolute}
   h1{position:absolute;left:0;right:0;top:140px;margin:0;text-align:center;font-size:36px;line-height:1.12;font-weight:800}
   p{position:absolute;left:0;right:0;top:230px;margin:0;text-align:center;font-size:17px;color:#cbd5e1}
 </style>
-<div class="sw"><i class="stop" style="left:130px"></i><i class="stop" style="left:230px"></i><div class="knob"></div></div>
-<div class="lab on" style="left:120px">VP9</div><div class="lab" style="left:220px">H.264</div><div class="lab" style="left:320px">AV1</div>
+<iframe class="icon" src="icon.html" scrolling="no" style="border:0;width:128px;height:128px;left:156px;top:10px"></iframe>
 <h1>Video Codec<br>Switcher</h1>
 <p>AV1 / VP9 / H264 &middot; YouTube and more</p>

@@ -123,7 +123,7 @@
     "message": "blocat"
   },
   "dropped": {
-    "message": "cadre pierdute: $1"
+    "message": "Cadre pierdute: $1"
   },
   "syncLabel": {
     "message": "Sincronizează setările cu contul meu din browser"
@@ -133,5 +133,26 @@
   },
   "ytAv1": {
     "message": "YouTube folosește AV1 doar dacă este bifat și VP9."
+  },
+  "showBadge": {
+    "message": "Arată codecul redat pe pictograma din bară"
+  },
+  "whyRefused": {
+    "message": "Serverul video nu a permis citirea fișierului."
+  },
+  "whyEncrypted": {
+    "message": "Fluxul este criptat."
+  },
+  "whyFormat": {
+    "message": "Codec nerecunoscut."
+  },
+  "whyWorker": {
+    "message": "Pagina construiește acest flux într-un proces din fundal, inaccesibil."
+  },
+  "whyLive": {
+    "message": "Conexiune în direct (apel sau cameră)."
+  },
+  "switchTo": {
+    "message": "Se pierd cadre? Folosește $1 pe acest site"
   }
 }
