@@ -15,7 +15,7 @@
     "message": "Prioritet for videocodecs"
   },
   "videoHint": {
-    "message": "Sider bruger det første codec på listen, som videoen har. Fjern fluebenet for at undgå et codec."
+    "message": "Websteder bruger det første codec på listen, som videoen findes i. Et fravalgt codec blokeres: en video, der kun findes i det, afspilles ikke."
   },
   "useRecommended": {
     "message": "Brug den anbefalede rækkefølge"
@@ -24,7 +24,7 @@
     "message": "Spring et codec over, der kun har videoen i lav opløsning (YouTube)"
   },
   "otherSites": {
-    "message": "På andre sider end YouTube er H.264 stadig reserve. Hvis en video ikke afspilles, så slå udvidelsen fra for den side."
+    "message": "På andre websteder end YouTube er H.264 fortsat reserve, så længe det er markeret."
   },
   "recommended": {
     "message": "anbefalet"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264 kan afspilles næsten overalt; YouTube tilbyder det kun op til 1080p."
   },
-  "siteOn": {
-    "message": "Aktiv på $1"
-  },
   "reload": {
     "message": "Genindlæs siden"
   },
   "applies": {
-    "message": "Gælder videoer, du åbner eller genindlæser fra nu af. Alt bliver i din browser."
+    "message": "Gælder videoer, du åbner eller genindlæser fra nu af."
   },
   "reset": {
     "message": "Nulstil"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "Giv mig en kop kaffe"
+  },
+  "siteLabel": {
+    "message": "På $1:"
+  },
+  "modeDefault": {
+    "message": "Generelle indstillinger"
+  },
+  "modeOwn": {
+    "message": "Egne indstillinger"
+  },
+  "modeOff": {
+    "message": "Fra"
+  },
+  "nowPlaying": {
+    "message": "Afspilles i denne fane"
+  },
+  "nothingPlaying": {
+    "message": "Der blev ikke fundet nogen video på denne side."
+  },
+  "kindStream": {
+    "message": "stream"
+  },
+  "kindFile": {
+    "message": "fil"
+  },
+  "codecUnknown": {
+    "message": "ukendt codec"
+  },
+  "statePlaying": {
+    "message": "afspiller"
+  },
+  "statePaused": {
+    "message": "på pause"
+  },
+  "stateBlocked": {
+    "message": "blokeret"
+  },
+  "dropped": {
+    "message": "$1 tabte billeder"
+  },
+  "syncLabel": {
+    "message": "Synkroniser indstillinger med min browserkonto"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher blokerede en $1-video (fravalgt)."
+  },
+  "ytAv1": {
+    "message": "YouTube bruger kun AV1, når VP9 også er markeret."
   }
 }

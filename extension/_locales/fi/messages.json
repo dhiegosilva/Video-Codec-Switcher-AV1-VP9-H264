@@ -15,7 +15,7 @@
     "message": "Videokoodekkien järjestys"
   },
   "videoHint": {
-    "message": "Sivut käyttävät luettelon ensimmäistä koodekkia, joka videolle löytyy. Poista valinta välttääksesi koodekin."
+    "message": "Sivustot käyttävät luettelon ensimmäistä koodekkia, jolla video on saatavilla. Valitsematon koodekki estetään: vain sillä saatavilla oleva video ei toistu."
   },
   "useRecommended": {
     "message": "Käytä suositeltua järjestystä"
@@ -24,7 +24,7 @@
     "message": "Ohita koodekki, joka tarjoaa videon vain pienellä tarkkuudella (YouTube)"
   },
   "otherSites": {
-    "message": "Muilla kuin YouTube-sivuilla H.264 pysyy varavaihtoehtona. Jos video ei toistu, poista laajennus käytöstä kyseisellä sivulla."
+    "message": "Muilla sivustoilla kuin YouTubessa H.264 pysyy varalla, kun se on valittuna."
   },
   "recommended": {
     "message": "suositus"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264 toimii lähes kaikkialla; YouTube tarjoaa sitä vain 1080p-tarkkuuteen asti."
   },
-  "siteOn": {
-    "message": "Käytössä: $1"
-  },
   "reload": {
     "message": "Lataa sivu uudelleen"
   },
   "applies": {
-    "message": "Koskee videoita, jotka avaat tai lataat uudelleen tästä lähtien. Kaikki pysyy selaimessasi."
+    "message": "Koskee tästä lähtien avattavia tai uudelleen ladattavia videoita."
   },
   "reset": {
     "message": "Palauta oletukset"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "Tarjoa kahvi"
+  },
+  "siteLabel": {
+    "message": "Sivustolla $1:"
+  },
+  "modeDefault": {
+    "message": "Yleiset asetukset"
+  },
+  "modeOwn": {
+    "message": "Omat asetukset"
+  },
+  "modeOff": {
+    "message": "Pois"
+  },
+  "nowPlaying": {
+    "message": "Toistossa tällä välilehdellä"
+  },
+  "nothingPlaying": {
+    "message": "Tältä sivulta ei löytynyt videota."
+  },
+  "kindStream": {
+    "message": "suoratoisto"
+  },
+  "kindFile": {
+    "message": "tiedosto"
+  },
+  "codecUnknown": {
+    "message": "tuntematon koodekki"
+  },
+  "statePlaying": {
+    "message": "toistetaan"
+  },
+  "statePaused": {
+    "message": "tauolla"
+  },
+  "stateBlocked": {
+    "message": "estetty"
+  },
+  "dropped": {
+    "message": "pudonneita kuvia: $1"
+  },
+  "syncLabel": {
+    "message": "Synkronoi asetukset selaintilini kanssa"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher esti $1-videon (ei valittuna)."
+  },
+  "ytAv1": {
+    "message": "YouTube käyttää AV1:tä vain, kun myös VP9 on valittuna."
   }
 }

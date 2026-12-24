@@ -15,7 +15,7 @@
     "message": "Video codec priority"
   },
   "videoHint": {
-    "message": "Sites use the first codec in the list that a video has. Untick a codec to avoid it."
+    "message": "Sites use the first codec in the list that a video has. An unticked codec is blocked: a video that only exists in it will not play."
   },
   "useRecommended": {
     "message": "Use the recommended order"
@@ -24,7 +24,7 @@
     "message": "Skip a codec that only offers a video in low resolution (YouTube)"
   },
   "otherSites": {
-    "message": "On sites other than YouTube, H.264 stays available as a fallback. If a video does not play, switch the extension off for that site."
+    "message": "On sites other than YouTube, H.264 stays available as a fallback while it is ticked."
   },
   "recommended": {
     "message": "recommended"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264 plays almost everywhere; YouTube offers it only up to 1080p."
   },
-  "siteOn": {
-    "message": "Active on $1"
-  },
   "reload": {
     "message": "Reload page"
   },
   "applies": {
-    "message": "Applies to videos you open or reload from now on. Everything stays in your browser."
+    "message": "Applies to videos you open or reload from now on."
   },
   "reset": {
     "message": "Reset to default"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "Buy me a coffee"
+  },
+  "siteLabel": {
+    "message": "On $1:"
+  },
+  "modeDefault": {
+    "message": "General settings"
+  },
+  "modeOwn": {
+    "message": "Own settings"
+  },
+  "modeOff": {
+    "message": "Off"
+  },
+  "nowPlaying": {
+    "message": "Playing on this tab"
+  },
+  "nothingPlaying": {
+    "message": "No video found on this page."
+  },
+  "kindStream": {
+    "message": "stream"
+  },
+  "kindFile": {
+    "message": "file"
+  },
+  "codecUnknown": {
+    "message": "unknown codec"
+  },
+  "statePlaying": {
+    "message": "playing"
+  },
+  "statePaused": {
+    "message": "paused"
+  },
+  "stateBlocked": {
+    "message": "blocked"
+  },
+  "dropped": {
+    "message": "$1 dropped frames"
+  },
+  "syncLabel": {
+    "message": "Sync settings with my browser account"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher blocked a $1 video (unticked)."
+  },
+  "ytAv1": {
+    "message": "YouTube uses AV1 only while VP9 is also ticked."
   }
 }

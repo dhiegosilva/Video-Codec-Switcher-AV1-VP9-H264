@@ -15,7 +15,7 @@
     "message": "Voorkeur voor videocodecs"
   },
   "videoHint": {
-    "message": "Sites gebruiken de eerste codec in de lijst die een video heeft. Vink een codec uit om die te vermijden."
+    "message": "Sites gebruiken de eerste codec uit de lijst die een video heeft. Een uitgevinkte codec wordt geblokkeerd: een video die alleen daarin bestaat, speelt niet af."
   },
   "useRecommended": {
     "message": "Aanbevolen volgorde gebruiken"
@@ -24,7 +24,7 @@
     "message": "Codec overslaan die een video alleen in lage resolutie biedt (YouTube)"
   },
   "otherSites": {
-    "message": "Op andere sites dan YouTube blijft H.264 beschikbaar als terugval. Speelt een video niet, zet de extensie dan uit voor die site."
+    "message": "Op andere sites dan YouTube blijft H.264 als reserve beschikbaar zolang het is aangevinkt."
   },
   "recommended": {
     "message": "aanbevolen"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264 speelt bijna overal; YouTube biedt het alleen tot 1080p."
   },
-  "siteOn": {
-    "message": "Actief op $1"
-  },
   "reload": {
     "message": "Pagina herladen"
   },
   "applies": {
-    "message": "Geldt voor video's die je vanaf nu opent of herlaadt. Alles blijft in je browser."
+    "message": "Geldt voor video’s die je vanaf nu opent of herlaadt."
   },
   "reset": {
     "message": "Standaard herstellen"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "Trakteer me op een koffie"
+  },
+  "siteLabel": {
+    "message": "Op $1:"
+  },
+  "modeDefault": {
+    "message": "Algemene instellingen"
+  },
+  "modeOwn": {
+    "message": "Eigen instellingen"
+  },
+  "modeOff": {
+    "message": "Uit"
+  },
+  "nowPlaying": {
+    "message": "Speelt in dit tabblad"
+  },
+  "nothingPlaying": {
+    "message": "Geen video gevonden op deze pagina."
+  },
+  "kindStream": {
+    "message": "stream"
+  },
+  "kindFile": {
+    "message": "bestand"
+  },
+  "codecUnknown": {
+    "message": "onbekende codec"
+  },
+  "statePlaying": {
+    "message": "speelt"
+  },
+  "statePaused": {
+    "message": "gepauzeerd"
+  },
+  "stateBlocked": {
+    "message": "geblokkeerd"
+  },
+  "dropped": {
+    "message": "$1 overgeslagen frames"
+  },
+  "syncLabel": {
+    "message": "Instellingen synchroniseren met mijn browseraccount"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher heeft een $1-video geblokkeerd (uitgevinkt)."
+  },
+  "ytAv1": {
+    "message": "YouTube gebruikt AV1 alleen als VP9 ook is aangevinkt."
   }
 }

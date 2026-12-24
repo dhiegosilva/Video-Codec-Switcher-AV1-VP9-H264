@@ -15,7 +15,7 @@
     "message": "Videokodekek sorrendje"
   },
   "videoHint": {
-    "message": "Az oldalak a lista első olyan kodekét használják, amely a videóhoz elérhető. A jelölés törlésével a kodek elkerülhető."
+    "message": "Az oldalak a listában szereplő első kodeket használják, amellyel a videó elérhető. A bejelöletlen kodek le van tiltva: a csak abban létező videó nem játszódik le."
   },
   "useRecommended": {
     "message": "Ajánlott sorrend használata"
@@ -24,7 +24,7 @@
     "message": "A videót csak kis felbontásban kínáló kodek kihagyása (YouTube)"
   },
   "otherSites": {
-    "message": "A YouTube-on kívüli oldalakon a H.264 tartalékként elérhető marad. Ha egy videó nem indul, kapcsold ki a bővítményt azon az oldalon."
+    "message": "A YouTube-on kívüli oldalakon a H.264 tartalékként elérhető marad, amíg be van jelölve."
   },
   "recommended": {
     "message": "ajánlott"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "A H.264 szinte mindenhol lejátszható; a YouTube csak 1080p-ig kínálja."
   },
-  "siteOn": {
-    "message": "Aktív itt: $1"
-  },
   "reload": {
     "message": "Oldal újratöltése"
   },
   "applies": {
-    "message": "A mostantól megnyitott vagy újratöltött videókra érvényes. Minden a böngészőben marad."
+    "message": "A mostantól megnyitott vagy újratöltött videókra érvényes."
   },
   "reset": {
     "message": "Alapértékek"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "Hívj meg egy kávéra"
+  },
+  "siteLabel": {
+    "message": "Itt: $1"
+  },
+  "modeDefault": {
+    "message": "Általános beállítások"
+  },
+  "modeOwn": {
+    "message": "Saját beállítások"
+  },
+  "modeOff": {
+    "message": "Kikapcsolva"
+  },
+  "nowPlaying": {
+    "message": "Lejátszás ezen a lapon"
+  },
+  "nothingPlaying": {
+    "message": "Ezen az oldalon nem található videó."
+  },
+  "kindStream": {
+    "message": "adatfolyam"
+  },
+  "kindFile": {
+    "message": "fájl"
+  },
+  "codecUnknown": {
+    "message": "ismeretlen kodek"
+  },
+  "statePlaying": {
+    "message": "lejátszás"
+  },
+  "statePaused": {
+    "message": "szüneteltetve"
+  },
+  "stateBlocked": {
+    "message": "letiltva"
+  },
+  "dropped": {
+    "message": "kihagyott képkockák: $1"
+  },
+  "syncLabel": {
+    "message": "Beállítások szinkronizálása a böngészőfiókommal"
+  },
+  "blockedToast": {
+    "message": "A Video Codec Switcher letiltott egy $1 videót (nincs bejelölve)."
+  },
+  "ytAv1": {
+    "message": "A YouTube csak akkor használ AV1-et, ha a VP9 is be van jelölve."
   }
 }

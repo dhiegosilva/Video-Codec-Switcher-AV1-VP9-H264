@@ -15,7 +15,7 @@
     "message": "Priorità dei codec video"
   },
   "videoHint": {
-    "message": "I siti usano il primo codec dell'elenco disponibile per il video. Togli la spunta a un codec per evitarlo."
+    "message": "I siti usano il primo codec dell’elenco disponibile per il video. Un codec deselezionato viene bloccato: un video che esiste solo in quel codec non verrà riprodotto."
   },
   "useRecommended": {
     "message": "Usa l'ordine consigliato"
@@ -24,7 +24,7 @@
     "message": "Salta un codec che offre il video solo a bassa risoluzione (YouTube)"
   },
   "otherSites": {
-    "message": "Sui siti diversi da YouTube, H.264 resta disponibile come riserva. Se un video non parte, disattiva l'estensione su quel sito."
+    "message": "Sui siti diversi da YouTube, H.264 resta disponibile come riserva finché è selezionato."
   },
   "recommended": {
     "message": "consigliato"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264 funziona quasi ovunque; YouTube lo offre solo fino a 1080p."
   },
-  "siteOn": {
-    "message": "Attivo su $1"
-  },
   "reload": {
     "message": "Ricarica pagina"
   },
   "applies": {
-    "message": "Vale per i video che apri o ricarichi da ora in poi. Tutto resta nel tuo browser."
+    "message": "Vale per i video che apri o ricarichi da ora in poi."
   },
   "reset": {
     "message": "Ripristina"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "Offrimi un caffè"
+  },
+  "siteLabel": {
+    "message": "Su $1:"
+  },
+  "modeDefault": {
+    "message": "Impostazioni generali"
+  },
+  "modeOwn": {
+    "message": "Impostazioni proprie"
+  },
+  "modeOff": {
+    "message": "Disattivato"
+  },
+  "nowPlaying": {
+    "message": "In riproduzione in questa scheda"
+  },
+  "nothingPlaying": {
+    "message": "Nessun video trovato in questa pagina."
+  },
+  "kindStream": {
+    "message": "flusso"
+  },
+  "kindFile": {
+    "message": "file"
+  },
+  "codecUnknown": {
+    "message": "codec sconosciuto"
+  },
+  "statePlaying": {
+    "message": "in riproduzione"
+  },
+  "statePaused": {
+    "message": "in pausa"
+  },
+  "stateBlocked": {
+    "message": "bloccato"
+  },
+  "dropped": {
+    "message": "$1 fotogrammi persi"
+  },
+  "syncLabel": {
+    "message": "Sincronizza le impostazioni con il mio account del browser"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher ha bloccato un video $1 (deselezionato)."
+  },
+  "ytAv1": {
+    "message": "YouTube usa AV1 solo se è selezionato anche VP9."
   }
 }

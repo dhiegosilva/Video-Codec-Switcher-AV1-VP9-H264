@@ -15,7 +15,7 @@
     "message": "動画コーデックの優先順位"
   },
   "videoHint": {
-    "message": "サイトは、動画にあるコーデックのうちリストの一番上のものを使います。避けたいコーデックはチェックを外してください。"
+    "message": "サイトは、動画が対応するコーデックのうちリストで最初のものを使います。チェックを外したコーデックはブロックされ、そのコーデックしかない動画は再生されません。"
   },
   "useRecommended": {
     "message": "おすすめの順番にする"
@@ -24,7 +24,7 @@
     "message": "低解像度しかないコーデックは飛ばす（YouTube）"
   },
   "otherSites": {
-    "message": "YouTube以外のサイトでは、H.264が予備として残ります。動画が再生できない場合は、そのサイトで拡張機能をオフにしてください。"
+    "message": "YouTube 以外のサイトでは、チェックが入っている間は H.264 を予備として使えます。"
   },
   "recommended": {
     "message": "おすすめ"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264はほぼどこでも再生できますが、YouTubeでは1080pまでです。"
   },
-  "siteOn": {
-    "message": "$1で有効"
-  },
   "reload": {
     "message": "再読み込み"
   },
   "applies": {
-    "message": "今後開く、または再読み込みする動画に適用されます。データはすべてブラウザ内にとどまります。"
+    "message": "これから開く、または再読み込みする動画に適用されます。"
   },
   "reset": {
     "message": "初期設定に戻す"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "コーヒーをおごる"
+  },
+  "siteLabel": {
+    "message": "$1:"
+  },
+  "modeDefault": {
+    "message": "共通の設定"
+  },
+  "modeOwn": {
+    "message": "このサイト専用"
+  },
+  "modeOff": {
+    "message": "オフ"
+  },
+  "nowPlaying": {
+    "message": "このタブの動画"
+  },
+  "nothingPlaying": {
+    "message": "このページに動画はありません。"
+  },
+  "kindStream": {
+    "message": "ストリーム"
+  },
+  "kindFile": {
+    "message": "ファイル"
+  },
+  "codecUnknown": {
+    "message": "不明なコーデック"
+  },
+  "statePlaying": {
+    "message": "再生中"
+  },
+  "statePaused": {
+    "message": "一時停止"
+  },
+  "stateBlocked": {
+    "message": "ブロック中"
+  },
+  "dropped": {
+    "message": "ドロップフレーム: $1"
+  },
+  "syncLabel": {
+    "message": "ブラウザのアカウントと設定を同期"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher が $1 の動画をブロックしました(チェックなし)。"
+  },
+  "ytAv1": {
+    "message": "YouTube は VP9 にもチェックがある場合のみ AV1 を使います。"
   }
 }

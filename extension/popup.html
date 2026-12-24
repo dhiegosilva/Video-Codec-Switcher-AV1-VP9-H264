@@ -13,9 +13,20 @@
   </header>
 
   <div id="site" class="site" hidden>
-    <label class="switch"><input type="checkbox" id="site-on"> <span id="site-label"></span></label>
+    <label for="site-mode" id="site-label"></label>
+    <select id="site-mode">
+      <option value="default" data-i18n="modeDefault"></option>
+      <option value="own" data-i18n="modeOwn"></option>
+      <option value="off" data-i18n="modeOff"></option>
+    </select>
     <button type="button" id="reload" class="link" data-i18n="reload"></button>
   </div>
+
+  <section id="playing" hidden>
+    <h2 data-i18n="nowPlaying"></h2>
+    <p id="no-media" class="muted" data-i18n="nothingPlaying"></p>
+    <ul id="media" class="codecs" hidden></ul>
+  </section>
 
   <section>
     <h2 data-i18n="videoTitle"></h2>
@@ -24,6 +35,7 @@
     <button type="button" id="video-recommended" data-i18n="useRecommended"></button>
     <label class="switch quality"><input type="checkbox" id="quality"> <span data-i18n="skipLow"></span></label>
     <p class="muted small" data-i18n="otherSites"></p>
+    <p class="muted small" id="yt-av1" data-i18n="ytAv1" hidden></p>
   </section>
 
   <footer>
@@ -31,6 +43,7 @@
       <span data-i18n="coffee"></span>
       <a class="coffee-btn" href="https://github.com/sponsors/dhiegosilva" target="_blank" rel="noopener noreferrer">&#9749; <span data-i18n="buyCoffee"></span></a>
     </div>
+    <label class="switch"><input type="checkbox" id="sync"> <span data-i18n="syncLabel"></span></label>
     <p class="muted" data-i18n="applies"></p>
     <button type="button" id="reset" class="link" data-i18n="reset"></button>
   </footer>

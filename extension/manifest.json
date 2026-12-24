@@ -2,15 +2,15 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "short_name": "Codec Switcher",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "__MSG_extDesc__",
   "default_locale": "en",
   "minimum_chrome_version": "111",
   "homepage_url": "https://github.com/dhiegosilva/Video-Codec-Switcher-AV1-VP9-H264",
   "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
   "content_scripts": [
-    { "matches": ["*://*/*"], "js": ["codec-switch.js"], "run_at": "document_start", "all_frames": true, "world": "MAIN" },
-    { "matches": ["*://*/*"], "js": ["bridge.js"], "run_at": "document_start", "all_frames": true }
+    { "matches": ["*://*/*"], "js": ["codec-switch.js"], "run_at": "document_start", "all_frames": true, "match_origin_as_fallback": true, "world": "MAIN" },
+    { "matches": ["*://*/*"], "js": ["bridge.js"], "run_at": "document_start", "all_frames": true, "match_origin_as_fallback": true }
   ],
   "permissions": ["storage"],
   "action": {

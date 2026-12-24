@@ -2,18 +2,23 @@
 //
 // Video sites ask the browser which codecs it can play and then stream one of those. This script
 // answers those questions according to the order chosen in the popup (default: VP9, H.264, AV1).
-// It patches MediaSource.isTypeSupported, HTMLMediaElement.canPlayType and
-// navigator.mediaCapabilities.decodingInfo. Audio is never touched.
+// It patches MediaSource.isTypeSupported, HTMLMediaElement.canPlayType,
+// navigator.mediaCapabilities.decodingInfo and, for DRM players, requestMediaKeySystemAccess.
+// Audio is never touched.
 //
-// Two rules:
+// Unticked codecs are blocked everywhere, also when a site does not ask: MediaSource refuses a
+// stream in that codec, and a video file in it is paused (its codec is read from the first bytes of
+// the file or playlist, only when a codec is unticked or the popup lists the page's videos).
 //
-// Other sites (gentle): codecs you switched off are hidden, and so are codecs ranked below your
-// first choice, except H.264, which stays as the fallback nearly every site has.
+// Among the ticked codecs:
+//
+// Other sites (gentle): codecs ranked below your first choice are hidden, except H.264, which stays
+// as the fallback nearly every site has.
 //
 // YouTube (strict, because it offers every codec): only the first codec is visible. If the player
 // shows its error overlay for a video that is itself playable, that one video moves down one level
-// (first two codecs, then all, then nothing hidden) and the page reloads once. The level is kept
-// in sessionStorage for failed video ids only.
+// (first two codecs, then all ticked ones) and the page reloads once. The level is kept in
+// sessionStorage for failed video ids only.
 //
 // Runs in the page's own JS world before the page's scripts. Collects nothing, no network access.
 (() => {
@@ -163,8 +168,8 @@
     return k > 0 ? list.slice(k).concat(list.slice(0, k)) : list;
   };
 
-  // one past the list means "nothing hidden", unless the list already has every codec
-  const maxTier = () => (cfg.video.length < IDS.length ? cfg.video.length + 1 : cfg.video.length);
+  const maxTier = () => cfg.video.length;
+  const unticked = (codec) => cfg.active && !cfg.video.includes(codec);
   const tierFor = (id) => {
     if (!id) return 0;                    // no video on this page (home, search)
     const stored = readStore();
@@ -173,9 +178,9 @@
   };
 
   const hiddenOnYouTube = (codec, id) => {
+    if (!cfg.video.includes(codec)) return true;        // switched off by the user, always
     const tier = tierFor(id);
     const list = listFor(id);
-    if (tier > list.length) return false;               // last resort: nothing hidden
     const keep = list.slice(0, tier === 0 ? Math.min(2, list.length) : tier);
     // YouTube only streams AV1 when VP9 is visible too, so AV1 never travels without VP9.
     if (keep.includes('av1') && !keep.includes('vp9')) keep.push('vp9');
@@ -231,6 +236,236 @@
     };
   }
 
+  // ---- blocking at playback: streams ------------------------------------------------------------
+  const sources = new WeakMap();      // MediaSource -> { codec, id, blocked }
+  const sourceUrls = new Map();       // blob: URL -> MediaSource
+  const videoCodecIn = (type) => codecsOf(type).map((c) => ({ c, k: knownOf(c) }))
+    .find((x) => x.k || /^(vp0?8|hvc1|hev1|dvh1)/i.test(x.c));
+  const NAMES = { av1: 'AV1', vp9: 'VP9', h264: 'H.264' };
+  const nameOf = (codec) => (/^(vp0?8)/i.test(codec) ? 'VP8' : /^(hvc1|hev1|dvh1)/i.test(codec) ? 'HEVC' : codec);
+  const report = (id) => window.dispatchEvent(new CustomEvent('codecswitch:blocked', { detail: id }));
+
+  // throws like a browser that cannot play the type
+  const checkStream = (source, type) => {
+    const v = videoCodecIn(type);
+    if (!v) return;
+    const id = v.k ? v.k.id : null;
+    const info = { codec: id ? NAMES[id] : nameOf(v.c), id, blocked: !!id && unticked(id) };
+    if (source) sources.set(source, info);
+    if (info.blocked) {
+      report(id);
+      throw new DOMException(`${info.codec} is blocked by Video Codec Switcher`, 'NotSupportedError');
+    }
+  };
+
+  const bufferOwner = new WeakMap();  // SourceBuffer -> MediaSource
+  [mse, managed].forEach((M) => {
+    const p = M && M.prototype;
+    if (!p || !Object.prototype.hasOwnProperty.call(p, 'addSourceBuffer')) return;
+    const orig = p.addSourceBuffer;
+    p.addSourceBuffer = function (type) {
+      checkStream(this, type);
+      const buffer = orig.call(this, type);
+      bufferOwner.set(buffer, this);
+      return buffer;
+    };
+  });
+  const sb = window.SourceBuffer && window.SourceBuffer.prototype;
+  if (sb && typeof sb.changeType === 'function') {
+    const orig = sb.changeType;
+    sb.changeType = function (type) {
+      checkStream(bufferOwner.get(this), type);
+      return orig.call(this, type);
+    };
+  }
+  if (window.URL && typeof URL.createObjectURL === 'function') {
+    const orig = URL.createObjectURL;
+    URL.createObjectURL = function (obj) {
+      const url = orig.call(URL, obj);
+      try { if ((mse && obj instanceof mse) || (managed && obj instanceof managed)) sourceUrls.set(url, obj); } catch (e) { /* ignore */ }
+      return url;
+    };
+  }
+
+  // ---- blocking at playback: video files --------------------------------------------------------
+  const origFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
+  const FORMATS = { avc1: 'h264', avc3: 'h264', av01: 'av1', vp09: 'vp9', vp08: 'VP8', hvc1: 'HEVC', hev1: 'HEVC', dvh1: 'HEVC' };
+
+  // the codec named in an MP4 sample description or a WebM track entry
+  const codecInBytes = (text) => {
+    const webm = text.match(/V_(VP9|AV1|VP8|MPEG4\/ISO\/AVC|MPEGH)/);
+    if (webm) return { VP9: 'vp9', AV1: 'av1', VP8: 'VP8', 'MPEG4/ISO/AVC': 'h264', MPEGH: 'HEVC' }[webm[1]];
+    for (let i = text.indexOf('stsd'); i >= 0; i = text.indexOf('stsd', i + 4)) {
+      let format = text.substr(i + 16, 4);
+      if (format === 'encv') {                          // encrypted: the real format is in "frma"
+        const f = text.indexOf('frma', i);
+        format = f < 0 ? '' : text.substr(f + 4, 4);
+      }
+      if (FORMATS[format]) return FORMATS[format];
+    }
+    return null;
+  };
+  const readRange = async (url, range, limit) => {
+    const abort = new AbortController();
+    const resp = await origFetch(url, { headers: { Range: range }, signal: abort.signal });
+    if (!resp.ok || !resp.body) return '';
+    const reader = resp.body.getReader();
+    let text = '';                                      // one character per byte
+    while (text.length < limit) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      for (let i = 0; i < value.length; i += 8192) text += String.fromCharCode.apply(null, value.subarray(i, i + 8192));
+    }
+    abort.abort();
+    return text;
+  };
+
+  // the video stream type in the program map of an MPEG transport stream segment
+  const codecInTs = (t) => {
+    const byte = (i) => t.charCodeAt(i) & 255;
+    let pmt = -1;
+    for (let p = 0; p + 188 <= t.length && byte(p) === 0x47; p += 188) {
+      const pid = ((byte(p + 1) & 31) << 8) | byte(p + 2);
+      if (!(byte(p + 1) & 64) || (pid !== 0 && pid !== pmt)) continue;       // not the start of a table
+      let i = p + 4 + (byte(p + 3) & 32 ? 1 + byte(p + 4) : 0);
+      i += 1 + byte(i);                                                      // pointer field
+      const end = Math.min(i + 3 + (((byte(i + 1) & 15) << 8) | byte(i + 2)) - 4, p + 188);
+      if (pid === 0) { pmt = ((byte(i + 10) & 31) << 8) | byte(i + 11); continue; }
+      for (let e = i + 12 + (((byte(i + 10) & 15) << 8) | byte(i + 11)); e + 5 <= end;
+        e += 5 + (((byte(e + 3) & 15) << 8) | byte(e + 4))) {
+        if (byte(e) === 0x1b) return 'h264';
+        if (byte(e) === 0x24) return 'HEVC';
+      }
+    }
+    return null;
+  };
+
+  // video codecs of a file or HLS playlist, e.g. ['h264']; empty when they cannot be told
+  const codecsAt = async (url, depth) => {
+    const head = await readRange(url, 'bytes=0-131071', 131072);
+    if (head.startsWith('#EXTM3U')) {
+      const listed = [...head.matchAll(/CODECS="([^"]+)"/g)].flatMap((m) => m[1].split(','))
+        .map((c) => videoCodecIn(`video/mp4; codecs="${c.trim()}"`)).filter(Boolean)
+        .map((v) => (v.k ? v.k.id : nameOf(v.c)));
+      if (listed.length) return [...new Set(listed)];
+      // no codecs named: look at the first variant, initialisation segment or segment
+      const next = (head.match(/#EXT-X-MAP:[^\n]*URI="([^"]+)"/) || [])[1] ||
+        head.split('\n').map((l) => l.trim()).find((l) => l && l[0] !== '#');
+      return next && depth < 2 ? codecsAt(new URL(next, url).href, depth + 1) : [];
+    }
+    let codec = head.charCodeAt(0) === 0x47 ? codecInTs(head) : codecInBytes(head);
+    // the index of some MP4 files is at their end
+    if (!codec && head.slice(4, 8) === 'ftyp') codec = codecInBytes(await readRange(url, 'bytes=-524288', 524288));
+    return codec ? [codec] : [];
+  };
+
+  const files = new Map();            // url -> { codecs: [], done }
+  const fileCodecs = (url) => {
+    let f = files.get(url);
+    if (!f) {
+      f = { codecs: [] };
+      f.done = (async () => {
+        if (origFetch && /^(https?|blob):/.test(url)) f.codecs = await codecsAt(url, 0);
+      })().catch(() => {});                             // cross-origin without permission: unknown
+      files.set(url, f);
+    }
+    return f;
+  };
+
+  // ---- the page's videos ------------------------------------------------------------------------
+  const seen = new Set();             // video elements (also those inside shadow roots that played)
+  const stopped = new WeakMap();      // video element -> url it was stopped for
+  // a file from a server, or one the page downloaded and plays from memory (blob:, not a stream)
+  const isFile = (v) => {
+    const src = v.currentSrc || '';
+    return /^https?:/.test(src) || (/^blob:/.test(src) && !sourceUrls.has(src) && !v.srcObject);
+  };
+  const enforce = (v) => {
+    if (!cfg.active || cfg.video.length === IDS.length || !isFile(v)) return;
+    const url = v.currentSrc;
+    const f = fileCodecs(url);
+    f.done.then(() => {
+      // a playlist with several codecs is only stopped when none of them may play
+      if (v.currentSrc !== url || !f.codecs.length || !f.codecs.every((c) => IDS.includes(c) && unticked(c))) return;
+      stopped.set(v, url);
+      v.pause();
+      report(f.codecs[0]);
+    });
+  };
+  const track = (v) => {
+    if (!(v instanceof HTMLVideoElement)) return;
+    seen.add(v);
+    enforce(v);
+  };
+  ['loadedmetadata', 'play', 'playing'].forEach((name) => {
+    document.addEventListener(name, (ev) => track(ev.target), true);
+  });
+  if (proto && typeof proto.play === 'function') {
+    const orig = proto.play;
+    proto.play = function () {
+      if (this instanceof HTMLVideoElement && !seen.has(this)) {
+        seen.add(this);
+        ['loadedmetadata', 'play', 'playing'].forEach((n) => this.addEventListener(n, () => enforce(this)));
+      }
+      return orig.call(this);
+    };
+  }
+
+  const describe = (v) => {
+    const src = v.currentSrc || '';
+    const source = v.srcObject && sources.has(v.srcObject) ? v.srcObject : sourceUrls.get(src);
+    if (!src && !v.srcObject) return null;
+    const item = { kind: 'file', codec: '', id: null, w: v.videoWidth, h: v.videoHeight, state: v.paused ? 'paused' : 'playing', dropped: 0 };
+    if (!isFile(v)) {
+      item.kind = 'stream';
+      const info = source && sources.get(source);
+      if (info) { item.codec = info.codec; item.id = info.id; if (info.blocked) item.state = 'blocked'; }
+    } else {
+      const { codecs } = fileCodecs(src);
+      if (codecs.length === 1 && IDS.includes(codecs[0])) item.id = codecs[0];
+      item.codec = codecs.map((c) => NAMES[c] || c).join(' / ');
+      if (stopped.get(v) === src && v.paused) item.state = 'blocked';
+    }
+    try { item.dropped = v.getVideoPlaybackQuality().droppedVideoFrames; } catch (e) { /* not there */ }
+    return item;
+  };
+
+  window.addEventListener('codecswitch:report', () => {
+    document.querySelectorAll('video').forEach((v) => seen.add(v));
+    const items = [];
+    seen.forEach((v) => {
+      if (!v.isConnected && v.paused) { seen.delete(v); return; }
+      const item = describe(v);
+      if (item) items.push(item);
+    });
+    items.sort((a, b) => (b.state !== 'paused') - (a.state !== 'paused') || b.w * b.h - a.w * a.h);
+    window.dispatchEvent(new CustomEvent('codecswitch:media', { detail: JSON.stringify(items.slice(0, 4)) }));
+  });
+
+  // ---- protected (DRM) players ------------------------------------------------------------------
+  // Netflix and other streaming services also ask which codecs the decryption module can play.
+  const nav = window.navigator;
+  if (typeof nav.requestMediaKeySystemAccess === 'function') {
+    const orig = nav.requestMediaKeySystemAccess.bind(nav);
+    nav.requestMediaKeySystemAccess = (keySystem, configurations) => {
+      let changed = false;
+      let list;
+      try {
+        list = Array.from(configurations).map((c) => {
+          const video = c && c.videoCapabilities && Array.from(c.videoCapabilities);
+          if (!video || !video.length) return c;
+          const kept = video.filter((v) => !blocked(v && v.contentType));
+          if (kept.length === video.length) return c;
+          changed = true;
+          return kept.length ? Object.assign({}, c, { videoCapabilities: kept }) : null;
+        }).filter(Boolean);
+      } catch (e) { return orig(keySystem, configurations); }     // odd input: the browser answers
+      if (!changed) return orig(keySystem, configurations);
+      if (!list.length) return Promise.reject(new DOMException('Blocked by Video Codec Switcher', 'NotSupportedError'));
+      return orig(keySystem, list);
+    };
+  }
+
   // ---- settings arriving ------------------------------------------------------------------------
   syncTiers();
   let firstUpdate = true;
@@ -239,6 +474,7 @@
     const changed = sig(next) !== sig(cfg);
     cfg = next;
     syncTiers();
+    if (changed) document.querySelectorAll('video').forEach(track);
     // YouTube asks very early: if the cached settings were stale, reload once. Never on other
     // sites (a reload could lose what you typed there).
     if (YOUTUBE && changed && firstUpdate) {

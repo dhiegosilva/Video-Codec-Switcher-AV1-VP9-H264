@@ -15,7 +15,7 @@
     "message": "Priorita video kodeků"
   },
   "videoHint": {
-    "message": "Weby použijí první kodek ze seznamu, který video nabízí. Zrušením zaškrtnutí se kodeku vyhnete."
+    "message": "Weby používají první kodek ze seznamu, který video má. Nezaškrtnutý kodek je blokován: video dostupné jen v něm se nepřehraje."
   },
   "useRecommended": {
     "message": "Použít doporučené pořadí"
@@ -24,7 +24,7 @@
     "message": "Přeskočit kodek, který video nabízí jen v nízkém rozlišení (YouTube)"
   },
   "otherSites": {
-    "message": "Na jiných webech než YouTube zůstává H.264 jako záloha. Pokud se video nepřehraje, vypněte pro daný web rozšíření."
+    "message": "Na jiných webech než YouTube zůstává H.264 jako záloha, dokud je zaškrtnutý."
   },
   "recommended": {
     "message": "doporučeno"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264 se přehraje téměř všude; YouTube ho nabízí jen do 1080p."
   },
-  "siteOn": {
-    "message": "Aktivní na $1"
-  },
   "reload": {
     "message": "Obnovit stránku"
   },
   "applies": {
-    "message": "Platí pro videa otevřená nebo obnovená od této chvíle. Vše zůstává v prohlížeči."
+    "message": "Platí pro videa, která od teď otevřete nebo znovu načtete."
   },
   "reset": {
     "message": "Obnovit výchozí"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "Kupte mi kávu"
+  },
+  "siteLabel": {
+    "message": "Na $1:"
+  },
+  "modeDefault": {
+    "message": "Obecné nastavení"
+  },
+  "modeOwn": {
+    "message": "Vlastní nastavení"
+  },
+  "modeOff": {
+    "message": "Vypnuto"
+  },
+  "nowPlaying": {
+    "message": "Přehrává se na této kartě"
+  },
+  "nothingPlaying": {
+    "message": "Na této stránce nebylo nalezeno žádné video."
+  },
+  "kindStream": {
+    "message": "stream"
+  },
+  "kindFile": {
+    "message": "soubor"
+  },
+  "codecUnknown": {
+    "message": "neznámý kodek"
+  },
+  "statePlaying": {
+    "message": "přehrává se"
+  },
+  "statePaused": {
+    "message": "pozastaveno"
+  },
+  "stateBlocked": {
+    "message": "blokováno"
+  },
+  "dropped": {
+    "message": "vynechané snímky: $1"
+  },
+  "syncLabel": {
+    "message": "Synchronizovat nastavení s účtem prohlížeče"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher zablokoval video $1 (nezaškrtnuto)."
+  },
+  "ytAv1": {
+    "message": "YouTube používá AV1, jen když je zaškrtnutý i VP9."
   }
 }

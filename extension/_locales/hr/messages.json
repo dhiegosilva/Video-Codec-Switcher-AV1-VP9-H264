@@ -15,7 +15,7 @@
     "message": "Redoslijed video kodeka"
   },
   "videoHint": {
-    "message": "Stranice koriste prvi kodek s popisa koji videozapis ima. Uklonite kvačicu da izbjegnete kodek."
+    "message": "Stranice koriste prvi kodek s popisa u kojem videozapis postoji. Neoznačeni kodek je blokiran: videozapis koji postoji samo u njemu neće se reproducirati."
   },
   "useRecommended": {
     "message": "Koristi preporučeni redoslijed"
@@ -24,7 +24,7 @@
     "message": "Preskoči kodek koji videozapis nudi samo u niskoj razlučivosti (YouTube)"
   },
   "otherSites": {
-    "message": "Na drugim stranicama osim YouTubea H.264 ostaje kao rezerva. Ako se video ne reproducira, isključite proširenje za tu stranicu."
+    "message": "Na stranicama osim YouTubea H.264 ostaje rezerva dok je označen."
   },
   "recommended": {
     "message": "preporučeno"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264 radi gotovo svugdje; YouTube ga nudi samo do 1080p."
   },
-  "siteOn": {
-    "message": "Aktivno na $1"
-  },
   "reload": {
     "message": "Ponovno učitaj"
   },
   "applies": {
-    "message": "Vrijedi za videozapise koje od sada otvorite ili ponovno učitate. Sve ostaje u pregledniku."
+    "message": "Vrijedi za videozapise koje od sada otvorite ili ponovno učitate."
   },
   "reset": {
     "message": "Vrati zadano"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "Počasti me kavom"
+  },
+  "siteLabel": {
+    "message": "Na $1:"
+  },
+  "modeDefault": {
+    "message": "Opće postavke"
+  },
+  "modeOwn": {
+    "message": "Vlastite postavke"
+  },
+  "modeOff": {
+    "message": "Isključeno"
+  },
+  "nowPlaying": {
+    "message": "Reprodukcija na ovoj kartici"
+  },
+  "nothingPlaying": {
+    "message": "Na ovoj stranici nije pronađen videozapis."
+  },
+  "kindStream": {
+    "message": "prijenos"
+  },
+  "kindFile": {
+    "message": "datoteka"
+  },
+  "codecUnknown": {
+    "message": "nepoznat kodek"
+  },
+  "statePlaying": {
+    "message": "reproducira se"
+  },
+  "statePaused": {
+    "message": "pauzirano"
+  },
+  "stateBlocked": {
+    "message": "blokirano"
+  },
+  "dropped": {
+    "message": "izgubljene sličice: $1"
+  },
+  "syncLabel": {
+    "message": "Sinkroniziraj postavke s računom preglednika"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher blokirao je $1 videozapis (neoznačen kodek)."
+  },
+  "ytAv1": {
+    "message": "YouTube koristi AV1 samo kad je označen i VP9."
   }
 }

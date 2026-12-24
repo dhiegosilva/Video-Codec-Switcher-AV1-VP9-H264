@@ -15,7 +15,7 @@
     "message": "影片編碼優先順序"
   },
   "videoHint": {
-    "message": "網站會使用影片有提供、且在清單中排最前面的編碼。取消勾選即可避開某種編碼。"
+    "message": "網站會使用清單中該影片支援的第一個編解碼器。未勾選的編解碼器會被封鎖:只有該格式的影片將無法播放。"
   },
   "useRecommended": {
     "message": "使用建議順序"
@@ -24,7 +24,7 @@
     "message": "略過只提供低解析度影片的編碼（YouTube）"
   },
   "otherSites": {
-    "message": "在 YouTube 以外的網站，H.264 一律保留作為備用。若影片無法播放，請在該網站關閉本擴充功能。"
+    "message": "在 YouTube 以外的網站,只要勾選了 H.264,它仍可作為備用。"
   },
   "recommended": {
     "message": "建議"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264 幾乎處處可播，但 YouTube 只提供到 1080p。"
   },
-  "siteOn": {
-    "message": "已在 $1 啟用"
-  },
   "reload": {
     "message": "重新載入頁面"
   },
   "applies": {
-    "message": "套用於之後開啟或重新載入的影片。所有資料只留在您的瀏覽器中。"
+    "message": "適用於從現在起開啟或重新載入的影片。"
   },
   "reset": {
     "message": "還原預設值"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "請我喝杯咖啡"
+  },
+  "siteLabel": {
+    "message": "在 $1:"
+  },
+  "modeDefault": {
+    "message": "一般設定"
+  },
+  "modeOwn": {
+    "message": "個別設定"
+  },
+  "modeOff": {
+    "message": "關閉"
+  },
+  "nowPlaying": {
+    "message": "此分頁正在播放"
+  },
+  "nothingPlaying": {
+    "message": "此頁面找不到影片。"
+  },
+  "kindStream": {
+    "message": "串流"
+  },
+  "kindFile": {
+    "message": "檔案"
+  },
+  "codecUnknown": {
+    "message": "未知的編解碼器"
+  },
+  "statePlaying": {
+    "message": "播放中"
+  },
+  "statePaused": {
+    "message": "已暫停"
+  },
+  "stateBlocked": {
+    "message": "已封鎖"
+  },
+  "dropped": {
+    "message": "掉格:$1"
+  },
+  "syncLabel": {
+    "message": "與我的瀏覽器帳戶同步設定"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher 已封鎖一部 $1 影片(未勾選)。"
+  },
+  "ytAv1": {
+    "message": "只有同時勾選 VP9 時,YouTube 才會使用 AV1。"
   }
 }

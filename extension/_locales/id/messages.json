@@ -15,7 +15,7 @@
     "message": "Prioritas codec video"
   },
   "videoHint": {
-    "message": "Situs memakai codec pertama dalam daftar yang tersedia untuk video. Hapus centang untuk menghindari codec."
+    "message": "Situs memakai codec pertama di daftar yang dimiliki video. Codec yang tidak dicentang diblokir: video yang hanya ada dalam codec itu tidak akan diputar."
   },
   "useRecommended": {
     "message": "Gunakan urutan yang disarankan"
@@ -24,7 +24,7 @@
     "message": "Lewati codec yang hanya menyediakan video beresolusi rendah (YouTube)"
   },
   "otherSites": {
-    "message": "Di situs selain YouTube, H.264 tetap tersedia sebagai cadangan. Jika video tidak bisa diputar, matikan ekstensi untuk situs itu."
+    "message": "Di situs selain YouTube, H.264 tetap tersedia sebagai cadangan selama dicentang."
   },
   "recommended": {
     "message": "disarankan"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264 bisa diputar hampir di mana saja; YouTube hanya menyediakannya sampai 1080p."
   },
-  "siteOn": {
-    "message": "Aktif di $1"
-  },
   "reload": {
     "message": "Muat ulang halaman"
   },
   "applies": {
-    "message": "Berlaku untuk video yang dibuka atau dimuat ulang mulai sekarang. Semua tetap di browser Anda."
+    "message": "Berlaku untuk video yang Anda buka atau muat ulang mulai sekarang."
   },
   "reset": {
     "message": "Atur ulang"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "Traktir saya kopi"
+  },
+  "siteLabel": {
+    "message": "Di $1:"
+  },
+  "modeDefault": {
+    "message": "Setelan umum"
+  },
+  "modeOwn": {
+    "message": "Setelan sendiri"
+  },
+  "modeOff": {
+    "message": "Nonaktif"
+  },
+  "nowPlaying": {
+    "message": "Diputar di tab ini"
+  },
+  "nothingPlaying": {
+    "message": "Tidak ada video di halaman ini."
+  },
+  "kindStream": {
+    "message": "streaming"
+  },
+  "kindFile": {
+    "message": "file"
+  },
+  "codecUnknown": {
+    "message": "codec tidak dikenal"
+  },
+  "statePlaying": {
+    "message": "diputar"
+  },
+  "statePaused": {
+    "message": "dijeda"
+  },
+  "stateBlocked": {
+    "message": "diblokir"
+  },
+  "dropped": {
+    "message": "$1 frame terlewat"
+  },
+  "syncLabel": {
+    "message": "Sinkronkan setelan dengan akun browser saya"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher memblokir video $1 (tidak dicentang)."
+  },
+  "ytAv1": {
+    "message": "YouTube hanya memakai AV1 jika VP9 juga dicentang."
   }
 }

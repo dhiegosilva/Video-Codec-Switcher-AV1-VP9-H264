@@ -15,7 +15,7 @@
     "message": "Kolejność kodeków wideo"
   },
   "videoHint": {
-    "message": "Strony używają pierwszego kodeka z listy, który ma dany film. Odznacz kodek, aby go unikać."
+    "message": "Strony używają pierwszego kodeka z listy, który ma dany film. Odznaczony kodek jest blokowany: film dostępny tylko w nim nie zostanie odtworzony."
   },
   "useRecommended": {
     "message": "Użyj zalecanej kolejności"
@@ -24,7 +24,7 @@
     "message": "Pomiń kodek oferujący film tylko w niskiej rozdzielczości (YouTube)"
   },
   "otherSites": {
-    "message": "Na stronach innych niż YouTube H.264 pozostaje dostępny jako zapas. Jeśli film się nie odtwarza, wyłącz rozszerzenie dla tej strony."
+    "message": "Na stronach innych niż YouTube H.264 pozostaje zapasowym kodekiem, dopóki jest zaznaczony."
   },
   "recommended": {
     "message": "zalecany"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264 działa niemal wszędzie; YouTube oferuje go tylko do 1080p."
   },
-  "siteOn": {
-    "message": "Aktywne na $1"
-  },
   "reload": {
     "message": "Odśwież stronę"
   },
   "applies": {
-    "message": "Dotyczy filmów otwieranych lub odświeżanych od teraz. Wszystko zostaje w przeglądarce."
+    "message": "Dotyczy filmów otwieranych lub odświeżanych od tej chwili."
   },
   "reset": {
     "message": "Przywróć domyślne"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "Postaw mi kawę"
+  },
+  "siteLabel": {
+    "message": "Na $1:"
+  },
+  "modeDefault": {
+    "message": "Ustawienia ogólne"
+  },
+  "modeOwn": {
+    "message": "Własne ustawienia"
+  },
+  "modeOff": {
+    "message": "Wyłączone"
+  },
+  "nowPlaying": {
+    "message": "Odtwarzane w tej karcie"
+  },
+  "nothingPlaying": {
+    "message": "Na tej stronie nie znaleziono filmu."
+  },
+  "kindStream": {
+    "message": "strumień"
+  },
+  "kindFile": {
+    "message": "plik"
+  },
+  "codecUnknown": {
+    "message": "nieznany kodek"
+  },
+  "statePlaying": {
+    "message": "odtwarzanie"
+  },
+  "statePaused": {
+    "message": "wstrzymane"
+  },
+  "stateBlocked": {
+    "message": "zablokowane"
+  },
+  "dropped": {
+    "message": "utracone klatki: $1"
+  },
+  "syncLabel": {
+    "message": "Synchronizuj ustawienia z moim kontem przeglądarki"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher zablokował film $1 (odznaczony)."
+  },
+  "ytAv1": {
+    "message": "YouTube używa AV1 tylko wtedy, gdy zaznaczony jest też VP9."
   }
 }

@@ -15,7 +15,7 @@
     "message": "Video codec önceliği"
   },
   "videoHint": {
-    "message": "Siteler listede videoda bulunan ilk codec'i kullanır. Bir codec'ten kaçınmak için işaretini kaldırın."
+    "message": "Siteler, listede videonun sahip olduğu ilk codec’i kullanır. İşareti kaldırılan codec engellenir: yalnızca o codec ile bulunan video oynatılmaz."
   },
   "useRecommended": {
     "message": "Önerilen sırayı kullan"
@@ -24,7 +24,7 @@
     "message": "Videoyu yalnızca düşük çözünürlükte sunan codec'i atla (YouTube)"
   },
   "otherSites": {
-    "message": "YouTube dışındaki sitelerde H.264 yedek olarak kalır. Bir video oynamazsa o site için eklentiyi kapatın."
+    "message": "YouTube dışındaki sitelerde H.264, işaretli olduğu sürece yedek olarak kullanılır."
   },
   "recommended": {
     "message": "önerilen"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264 neredeyse her yerde oynar; YouTube onu yalnızca 1080p'ye kadar sunar."
   },
-  "siteOn": {
-    "message": "$1 sitesinde etkin"
-  },
   "reload": {
     "message": "Sayfayı yenile"
   },
   "applies": {
-    "message": "Bundan sonra açtığınız veya yenilediğiniz videolarda geçerlidir. Her şey tarayıcınızda kalır."
+    "message": "Bundan sonra açtığınız veya yenilediğiniz videolarda geçerlidir."
   },
   "reset": {
     "message": "Varsayılana dön"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "Bana bir kahve ısmarla"
+  },
+  "siteLabel": {
+    "message": "$1 için:"
+  },
+  "modeDefault": {
+    "message": "Genel ayarlar"
+  },
+  "modeOwn": {
+    "message": "Özel ayarlar"
+  },
+  "modeOff": {
+    "message": "Kapalı"
+  },
+  "nowPlaying": {
+    "message": "Bu sekmede oynatılan"
+  },
+  "nothingPlaying": {
+    "message": "Bu sayfada video bulunamadı."
+  },
+  "kindStream": {
+    "message": "akış"
+  },
+  "kindFile": {
+    "message": "dosya"
+  },
+  "codecUnknown": {
+    "message": "bilinmeyen codec"
+  },
+  "statePlaying": {
+    "message": "oynatılıyor"
+  },
+  "statePaused": {
+    "message": "duraklatıldı"
+  },
+  "stateBlocked": {
+    "message": "engellendi"
+  },
+  "dropped": {
+    "message": "$1 kare atlandı"
+  },
+  "syncLabel": {
+    "message": "Ayarları tarayıcı hesabımla eşitle"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher bir $1 videosunu engelledi (işaretli değil)."
+  },
+  "ytAv1": {
+    "message": "YouTube AV1’i yalnızca VP9 da işaretliyken kullanır."
   }
 }

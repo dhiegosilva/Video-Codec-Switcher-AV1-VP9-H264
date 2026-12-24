@@ -15,7 +15,7 @@
     "message": "Reihenfolge der Videocodecs"
   },
   "videoHint": {
-    "message": "Seiten nutzen den ersten Codec der Liste, den ein Video anbietet. Haken entfernen, um einen Codec zu meiden."
+    "message": "Seiten nutzen den ersten Codec der Liste, den ein Video hat. Ein abgewählter Codec wird blockiert: Ein Video, das es nur darin gibt, wird nicht abgespielt."
   },
   "useRecommended": {
     "message": "Empfohlene Reihenfolge verwenden"
@@ -24,7 +24,7 @@
     "message": "Codec überspringen, der ein Video nur in niedriger Auflösung bietet (YouTube)"
   },
   "otherSites": {
-    "message": "Auf anderen Seiten als YouTube bleibt H.264 als Ausweichlösung verfügbar. Spielt ein Video nicht, die Erweiterung für diese Seite ausschalten."
+    "message": "Auf anderen Seiten als YouTube bleibt H.264 als Ausweichlösung verfügbar, solange es angehakt ist."
   },
   "recommended": {
     "message": "empfohlen"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264 läuft fast überall; YouTube bietet es nur bis 1080p an."
   },
-  "siteOn": {
-    "message": "Aktiv auf $1"
-  },
   "reload": {
     "message": "Seite neu laden"
   },
   "applies": {
-    "message": "Gilt für Videos, die du ab jetzt öffnest oder neu lädst. Alles bleibt in deinem Browser."
+    "message": "Gilt für Videos, die ab jetzt geöffnet oder neu geladen werden."
   },
   "reset": {
     "message": "Auf Standard zurücksetzen"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "Spendier mir einen Kaffee"
+  },
+  "siteLabel": {
+    "message": "Auf $1:"
+  },
+  "modeDefault": {
+    "message": "Allgemeine Einstellungen"
+  },
+  "modeOwn": {
+    "message": "Eigene Einstellungen"
+  },
+  "modeOff": {
+    "message": "Aus"
+  },
+  "nowPlaying": {
+    "message": "Wiedergabe in diesem Tab"
+  },
+  "nothingPlaying": {
+    "message": "Auf dieser Seite wurde kein Video gefunden."
+  },
+  "kindStream": {
+    "message": "Stream"
+  },
+  "kindFile": {
+    "message": "Datei"
+  },
+  "codecUnknown": {
+    "message": "unbekannter Codec"
+  },
+  "statePlaying": {
+    "message": "läuft"
+  },
+  "statePaused": {
+    "message": "pausiert"
+  },
+  "stateBlocked": {
+    "message": "blockiert"
+  },
+  "dropped": {
+    "message": "$1 ausgelassene Bilder"
+  },
+  "syncLabel": {
+    "message": "Einstellungen mit meinem Browserkonto synchronisieren"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher hat ein $1-Video blockiert (abgewählt)."
+  },
+  "ytAv1": {
+    "message": "YouTube nutzt AV1 nur, wenn auch VP9 angehakt ist."
   }
 }

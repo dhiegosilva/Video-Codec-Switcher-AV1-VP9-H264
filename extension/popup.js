@@ -2,7 +2,7 @@
 //
 // Hardware detection uses only what the browser tells any web page:
 // navigator.mediaCapabilities.decodingInfo() (powerEfficient = decoded by the graphics chip), the
-// WebGL renderer string and navigator.hardwareConcurrency. Settings stay in this browser.
+// WebGL renderer string and navigator.hardwareConcurrency. Settings stay in this browser, unless you turn on browser sync.
 (() => {
   'use strict';
   const api = globalThis.browser || globalThis.chrome;
@@ -19,7 +19,10 @@
 
   const $ = (id) => document.getElementById(id);
   const threads = navigator.hardwareConcurrency || 0;
-  const state = { info: {}, order: [], on: new Set(), quality: true, off: [], rec: [] };
+  const state = {
+    info: {}, order: [], on: new Set(), rec: [], host: '', sync: false,
+    config: { video: DEFAULT_VIDEO, ui: DEFAULT_VIDEO, quality: true, off: [], sites: {} },
+  };
 
   function gpuName() {
     try {
@@ -61,9 +64,42 @@
   }
 
   const enabled = () => state.order.filter((id) => state.on.has(id) && state.info[id].supported);
-  const save = () => api.storage.local.set({
-    config: { video: enabled(), quality: state.quality, off: state.off, ui: state.order },
-  });
+
+  // ---- settings -------------------------------------------------------------------------------
+  const ownSite = () => (state.host && state.config.sites[state.host]) || null;
+  const mode = () => (state.config.off.includes(state.host) ? 'off' : ownSite() ? 'own' : 'default');
+
+  // the list shows this site's settings when it has its own, else the general ones
+  function showScope() {
+    const s = ownSite() || state.config;
+    const ui = Array.isArray(s.ui) ? s.ui : (s.ui && s.ui.video) || s.video || DEFAULT_VIDEO;
+    state.order = [...ui, ...DEFAULT_VIDEO].filter((id, i, a) => DEFAULT_VIDEO.includes(id) && a.indexOf(id) === i);
+    state.on = new Set(s.video || DEFAULT_VIDEO);
+  }
+
+  function adopt(config) {
+    const c = config || {};
+    state.config = {
+      video: c.video || DEFAULT_VIDEO,
+      ui: c.ui || c.video || DEFAULT_VIDEO,
+      quality: c.quality !== false,
+      off: Array.isArray(c.off) ? c.off : [],
+      sites: c.sites && typeof c.sites === 'object' ? c.sites : {},
+    };
+    $('quality').checked = state.config.quality;
+    showScope();
+  }
+
+  async function write() {
+    await api.storage.local.set({ config: state.config });
+    if (state.sync) await api.storage.sync.set({ config: state.config }).catch(() => {});
+  }
+  function save() {
+    const scope = ownSite() || state.config;
+    scope.video = enabled();
+    scope.ui = state.order.slice();
+    return write();
+  }
 
   // ---- tooltip --------------------------------------------------------------------------------
   const tooltip = $('tooltip');
@@ -149,35 +185,94 @@
     });
     const wanted = state.rec.filter((id) => state.info[id].supported);
     $('video-recommended').classList.toggle('hint', JSON.stringify(enabled()) !== JSON.stringify(wanted));
+    $('yt-av1').hidden = !(enabled().includes('av1') && !enabled().includes('vp9'));
   }
 
-  // ---- this site ------------------------------------------------------------------------------
-  async function siteSwitch() {
+  // ---- this tab: site settings and the videos on it -------------------------------------------
+  const frames = new Map();   // frameId -> { items, at }
+
+  function renderMedia() {
+    const list = [...frames.values()].filter((f) => Date.now() - f.at < 4000).flatMap((f) => f.items);
+    list.sort((a, b) => (b.state !== 'paused') - (a.state !== 'paused') || b.w * b.h - a.w * a.h);
+    $('no-media').hidden = list.length > 0;
+    $('media').hidden = !list.length;
+    $('media').replaceChildren(...list.slice(0, 5).map((m) => {
+      const li = document.createElement('li');
+      li.className = 'codec';
+      const name = document.createElement('span');
+      name.className = 'name';
+      const b = document.createElement('b');
+      b.textContent = m.codec ? String(m.codec) : t('codecUnknown');
+      b.dir = m.codec ? 'ltr' : 'auto';
+      const detail = document.createElement('span');
+      detail.className = 'muted detail';
+      detail.textContent = [
+        m.w && m.h ? `\u2066${Number(m.w)}\u00d7${Number(m.h)}\u2069` : '',
+        t(m.kind === 'stream' ? 'kindStream' : 'kindFile'),
+        m.state === 'playing' ? t('statePlaying') : m.state === 'paused' ? t('statePaused') : '',
+        m.dropped > 0 ? t('dropped', Number(m.dropped)) : '',
+      ].filter(Boolean).join(' \u00b7 ');
+      name.append(b, detail);
+      li.append(name);
+      const info = m.id && state.info[m.id];
+      if (m.state === 'blocked' || (info && info.supported)) {
+        const chip = document.createElement('span');
+        chip.className = `chip ${m.state === 'blocked' ? 'no' : info.hw ? 'hw' : 'sw'}`;
+        chip.textContent = t(m.state === 'blocked' ? 'stateBlocked' : info.hw ? 'hardware' : 'software');
+        li.append(chip);
+      }
+      return li;
+    }));
+  }
+
+  async function thisTab() {
     let tab, host;
     try {
       [tab] = await api.tabs.query({ active: true, currentWindow: true });
       host = (await api.tabs.sendMessage(tab.id, { type: 'codecswitch:host' }, { frameId: 0 })).host;
     } catch (e) { return; }        // browser pages and the stores have no content script
     if (!host) return;
+    state.host = host;
+    showScope();
+    render();
     $('site').hidden = false;
-    $('site-label').textContent = t('siteOn', host);
-    $('site-on').checked = !state.off.includes(host);
-    $('site-on').addEventListener('change', (e) => {
-      state.off = state.off.filter((h) => h !== host);
-      if (!e.target.checked) state.off.push(host);
-      save();
+    $('site-label').textContent = t('siteLabel', host);
+    $('site-mode').value = mode();
+    $('site-mode').addEventListener('change', (e) => {
+      const c = state.config;
+      c.off = c.off.filter((h) => h !== host);
+      if (e.target.value === 'off') c.off.push(host);
+      if (e.target.value === 'own') c.sites[host] = c.sites[host] || { video: c.video.slice(), ui: c.ui.slice() };
+      if (e.target.value === 'default') delete c.sites[host];
+      showScope();
+      render();
+      write();
     });
     $('reload').addEventListener('click', () => { api.tabs.reload(tab.id); window.close(); });
+
+    $('playing').hidden = false;
+    api.runtime.onMessage.addListener((msg, sender) => {
+      if (msg && msg.type === 'codecswitch:media' && sender.tab && sender.tab.id === tab.id && Array.isArray(msg.items)) {
+        frames.set(sender.frameId, { items: msg.items, at: Date.now() });
+        renderMedia();
+      }
+    });
+    const ask = () => {
+      Promise.resolve(api.tabs.sendMessage(tab.id, { type: 'codecswitch:report' })).catch(() => {});
+      renderMedia();
+    };
+    ask();
+    setTimeout(ask, 500);          // the codec of a video file is known after the first question
+    setInterval(ask, 1500);
   }
 
   // ---- start ----------------------------------------------------------------------------------
-  function load(config) {
-    const ui = (config && (Array.isArray(config.ui) ? config.ui : config.ui && config.ui.video)) || (config && config.video) || DEFAULT_VIDEO;
-    state.order = [...ui, ...DEFAULT_VIDEO].filter((id, i, a) => DEFAULT_VIDEO.includes(id) && a.indexOf(id) === i);
-    state.on = new Set((config && config.video) || DEFAULT_VIDEO);
-    state.quality = !(config && config.quality === false);
-    state.off = (config && Array.isArray(config.off) && config.off) || [];
-    $('quality').checked = state.quality;
+  async function stored() {
+    const local = await api.storage.local.get(['config', 'sync']);
+    state.sync = !!local.sync;
+    $('sync').checked = state.sync;
+    if (!state.sync) return local.config;
+    try { return (await api.storage.sync.get('config')).config || local.config; } catch (e) { return local.config; }
   }
 
   async function start() {
@@ -189,9 +284,9 @@
 
     for (const c of VIDEO) state.info[c.id] = await probe(c);
     state.rec = recommend();
-    load((await api.storage.local.get('config')).config);
+    adopt(await stored());
     render();
-    siteSwitch();
+    thisTab();
   }
 
   $('video-recommended').addEventListener('click', () => {
@@ -200,11 +295,25 @@
     save();
     render();
   });
-  $('quality').addEventListener('change', (e) => { state.quality = e.target.checked; save(); });
+  $('quality').addEventListener('change', (e) => { state.config.quality = e.target.checked; write(); });
+  $('sync').addEventListener('change', async (e) => {
+    state.sync = e.target.checked;
+    await api.storage.local.set({ sync: state.sync });
+    if (!state.sync) return;
+    // settings already in the account win over the ones on this device
+    const remote = (await api.storage.sync.get('config').catch(() => ({}))).config;
+    if (remote) {
+      adopt(remote);
+      $('site-mode').value = mode();
+      render();
+    }
+    write();
+  });
   $('reset').addEventListener('click', async () => {
     await api.storage.local.remove('config');
-    load(null);
-    $('site-on').checked = true;
+    if (state.sync) await api.storage.sync.remove('config').catch(() => {});
+    adopt(null);
+    $('site-mode').value = 'default';
     render();
   });
 

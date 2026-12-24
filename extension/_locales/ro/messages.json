@@ -15,7 +15,7 @@
     "message": "Prioritatea codecurilor video"
   },
   "videoHint": {
-    "message": "Site-urile folosesc primul codec din listă pe care îl are videoclipul. Debifează un codec pentru a-l evita."
+    "message": "Site-urile folosesc primul codec din listă pe care îl are videoclipul. Un codec debifat este blocat: un videoclip disponibil doar în el nu va fi redat."
   },
   "useRecommended": {
     "message": "Folosește ordinea recomandată"
@@ -24,7 +24,7 @@
     "message": "Sari peste un codec care oferă videoclipul doar la rezoluție mică (YouTube)"
   },
   "otherSites": {
-    "message": "Pe alte site-uri decât YouTube, H.264 rămâne disponibil ca rezervă. Dacă un videoclip nu rulează, dezactivează extensia pe acel site."
+    "message": "Pe alte site-uri decât YouTube, H.264 rămâne disponibil ca rezervă cât timp este bifat."
   },
   "recommended": {
     "message": "recomandat"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264 rulează aproape peste tot; YouTube îl oferă doar până la 1080p."
   },
-  "siteOn": {
-    "message": "Activ pe $1"
-  },
   "reload": {
     "message": "Reîncarcă pagina"
   },
   "applies": {
-    "message": "Se aplică videoclipurilor deschise sau reîncărcate de acum înainte. Totul rămâne în browser."
+    "message": "Se aplică videoclipurilor deschise sau reîncărcate de acum înainte."
   },
   "reset": {
     "message": "Resetează"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "Fă-mi cinste cu o cafea"
+  },
+  "siteLabel": {
+    "message": "Pe $1:"
+  },
+  "modeDefault": {
+    "message": "Setări generale"
+  },
+  "modeOwn": {
+    "message": "Setări proprii"
+  },
+  "modeOff": {
+    "message": "Oprit"
+  },
+  "nowPlaying": {
+    "message": "În redare în această filă"
+  },
+  "nothingPlaying": {
+    "message": "Nu s-a găsit niciun videoclip pe această pagină."
+  },
+  "kindStream": {
+    "message": "flux"
+  },
+  "kindFile": {
+    "message": "fișier"
+  },
+  "codecUnknown": {
+    "message": "codec necunoscut"
+  },
+  "statePlaying": {
+    "message": "în redare"
+  },
+  "statePaused": {
+    "message": "în pauză"
+  },
+  "stateBlocked": {
+    "message": "blocat"
+  },
+  "dropped": {
+    "message": "cadre pierdute: $1"
+  },
+  "syncLabel": {
+    "message": "Sincronizează setările cu contul meu din browser"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher a blocat un videoclip $1 (debifat)."
+  },
+  "ytAv1": {
+    "message": "YouTube folosește AV1 doar dacă este bifat și VP9."
   }
 }

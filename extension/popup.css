@@ -41,3 +41,9 @@ a.coffee-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px
 .small { margin:8px 0 0; }
 [dir="rtl"] .rec { margin-left:0; margin-right:4px; }
 .site[hidden] { display:none; }
+select { font:inherit; padding:3px 6px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); max-width:160px; }
+#site-label { flex:1; min-width:0; overflow-wrap:anywhere; }
+ul.codecs { list-style:none; margin:6px 0; padding:0; border:1px solid var(--line); border-radius:8px; }
+ul.codecs[hidden] { display:none; }
+.detail { display:block; font-size:11px; }
+footer .switch { align-items:flex-start; }

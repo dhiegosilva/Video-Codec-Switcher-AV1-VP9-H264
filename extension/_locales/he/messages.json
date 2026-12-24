@@ -15,7 +15,7 @@
     "message": "עדיפות מקודדי וידאו"
   },
   "videoHint": {
-    "message": "אתרים משתמשים במקודד הראשון ברשימה שקיים לסרטון. בטלו את הסימון כדי להימנע ממקודד."
+    "message": "אתרים משתמשים בקודק הראשון ברשימה שהסרטון זמין בו. קודק לא מסומן נחסם: סרטון שקיים רק בו לא יופעל."
   },
   "useRecommended": {
     "message": "שימוש בסדר המומלץ"
@@ -24,7 +24,7 @@
     "message": "דילוג על מקודד שמציע את הסרטון רק ברזולוציה נמוכה (YouTube)"
   },
   "otherSites": {
-    "message": "באתרים שאינם YouTube, ‏H.264 נשאר זמין כגיבוי. אם סרטון לא מתנגן, כבו את התוסף באתר הזה."
+    "message": "באתרים שאינם YouTube, ‏H.264 נשאר כגיבוי כל עוד הוא מסומן."
   },
   "recommended": {
     "message": "מומלץ"
@@ -71,14 +71,11 @@
   "noteH264": {
     "message": "H.264 מתנגן כמעט בכל מקום; YouTube מציע אותו רק עד 1080p."
   },
-  "siteOn": {
-    "message": "פעיל באתר $1"
-  },
   "reload": {
     "message": "טעינה מחדש"
   },
   "applies": {
-    "message": "חל על סרטונים שתפתחו או תטענו מחדש מעכשיו. הכול נשאר בדפדפן."
+    "message": "חל על סרטונים שייפתחו או ייטענו מחדש מעכשיו."
   },
   "reset": {
     "message": "איפוס"
@@ -88,5 +85,53 @@
   },
   "buyCoffee": {
     "message": "קנו לי קפה"
+  },
+  "siteLabel": {
+    "message": "ב-$1:"
+  },
+  "modeDefault": {
+    "message": "הגדרות כלליות"
+  },
+  "modeOwn": {
+    "message": "הגדרות משלו"
+  },
+  "modeOff": {
+    "message": "כבוי"
+  },
+  "nowPlaying": {
+    "message": "מתנגן בכרטיסייה זו"
+  },
+  "nothingPlaying": {
+    "message": "לא נמצא סרטון בדף זה."
+  },
+  "kindStream": {
+    "message": "זרם"
+  },
+  "kindFile": {
+    "message": "קובץ"
+  },
+  "codecUnknown": {
+    "message": "קודק לא ידוע"
+  },
+  "statePlaying": {
+    "message": "מתנגן"
+  },
+  "statePaused": {
+    "message": "מושהה"
+  },
+  "stateBlocked": {
+    "message": "חסום"
+  },
+  "dropped": {
+    "message": "פריימים שאבדו: $1"
+  },
+  "syncLabel": {
+    "message": "סנכרון ההגדרות עם חשבון הדפדפן"
+  },
+  "blockedToast": {
+    "message": "Video Codec Switcher חסם סרטון $1 (לא מסומן)."
+  },
+  "ytAv1": {
+    "message": "YouTube משתמש ב-AV1 רק כאשר גם VP9 מסומן."
   }
 }
